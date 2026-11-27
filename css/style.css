@@ -13214,3 +13214,697 @@ body {
     height: 95px !important;
   }
 }
+
+
+/* ==========================================================================
+   RESPONSIVE LAYOUT FIX LAYER
+   - Page scrolls naturally instead of squeezing everything into 100vh
+   - Larger sidebar menu icons + icon-only rail on small laptops
+   - Fluid "Today's Learning Plan" with large, readable island labels
+   - Right column widgets that never overflow
+   ========================================================================== */
+
+/* ---------- Global: let the page scroll on short / small screens ---------- */
+html,
+body {
+  height: auto;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+body {
+  background-attachment: fixed;
+}
+
+/* ---------- Desktop / laptop grid (> 992px) ---------- */
+@media (min-width: 993px) {
+  .lms-screen-container {
+    height: auto;
+    min-height: 100vh;
+    align-items: start;
+  }
+
+  /* Sidebar stays pinned while the page scrolls */
+  .sidebar-panel {
+    position: sticky;
+    top: 16px;
+    height: calc(100vh - 32px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+  }
+
+  .sidebar-panel::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Home view grows with its content instead of being squashed */
+  .dashboard-viewport:not(.subview-active) .main-dashboard-panel {
+    height: auto;
+    min-height: calc(100vh - 32px);
+  }
+
+  #view-home.active {
+    height: auto;
+    justify-content: flex-start;
+    gap: 16px;
+  }
+
+  #view-home .scroll-banner-wrapper,
+  #view-home .subjects-section-card {
+    margin: 0;
+  }
+
+  /* Welcome banner: reserve room for the treehouse, stats wrap neatly */
+  .banner-section {
+    padding: 16px clamp(150px, 16vw, 230px) 16px clamp(140px, 13vw, 175px);
+  }
+}
+
+/* ---------- Sidebar menu: bigger icons & text ---------- */
+.sidebar-panel {
+  justify-content: flex-start;
+}
+
+.nav-pill span {
+  white-space: nowrap;
+}
+
+.nav-links {
+  gap: 6px;
+}
+
+.nav-pill {
+  gap: 14px;
+  padding: 9px 16px;
+  font-size: 1.02rem;
+}
+
+.nav-icon {
+  width: 38px;
+  height: 38px;
+}
+
+.reading-fox-img {
+  width: 170px;
+}
+
+@media (min-width: 993px) and (max-height: 860px) {
+  .reading-fox-img {
+    width: 120px;
+  }
+
+  .nav-pill {
+    padding: 7px 14px;
+  }
+
+  .nav-icon {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (min-width: 993px) and (max-height: 720px) {
+  .sidebar-reading-fox {
+    display: none;
+  }
+}
+
+/* ---------- Welcome stats: 4 across, 2x2 when space is tight ---------- */
+.banner-right-content {
+  min-width: 0;
+  width: 100%;
+  container-type: inline-size;
+  container-name: welcome;
+}
+
+.stats-capsule-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, auto));
+  justify-content: start;
+  column-gap: 22px;
+  row-gap: 8px;
+  border-radius: 22px;
+  padding: 8px 18px;
+  max-width: 100%;
+}
+
+.stats-capsule-bar .stat-sep {
+  display: none !important;
+}
+
+@container welcome (max-width: 560px) {
+  .stats-capsule-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   TODAY'S LEARNING PLAN (home view)
+   ========================================================================== */
+#view-home .scroll-banner-wrapper {
+  height: auto;
+  min-height: 0;
+  container-type: inline-size;
+  container-name: plan;
+}
+
+#view-home .scroll-inner-content {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  padding: clamp(40px, 7.5cqi, 58px) 7.5% clamp(30px, 6cqi, 48px);
+  gap: clamp(8px, 2cqi, 18px);
+  justify-content: flex-start;
+}
+
+#view-home .scroll-header-bar {
+  margin-top: 0;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+#view-home .target-dart-icon {
+  width: clamp(34px, 5.5cqi, 50px);
+  height: clamp(34px, 5.5cqi, 50px);
+}
+
+#view-home .scroll-title-badge h2 {
+  font-size: clamp(1.35rem, 3.6cqi, 2.05rem);
+  line-height: 1.15;
+}
+
+#view-home .custom-progress-bar-wrap {
+  width: clamp(120px, 20cqi, 200px);
+  height: auto;
+}
+
+#view-home .meter-label {
+  font-size: clamp(0.95rem, 1.9cqi, 1.15rem);
+  font-weight: 900;
+  color: #2b1055;
+  white-space: nowrap;
+}
+
+#view-home .islands-stepping-row {
+  flex: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  gap: clamp(6px, 1.5cqi, 16px);
+  justify-content: space-between;
+  align-items: center;
+}
+
+#view-home .stepping-island,
+#view-home .stepping-island[data-step="treasure"] {
+  flex: 1 1 0;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  max-width: 210px;
+  aspect-ratio: 1 / 1;
+  container-type: inline-size;
+}
+
+/* Readable HTML labels placed exactly over the small text baked into the images */
+#view-home .home-island-label {
+  position: absolute;
+  left: 50%;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  text-align: center;
+  pointer-events: none;
+  top: var(--label-y, 74%);
+  max-width: calc(100% + 8px);
+  width: max-content;
+  padding: 0.28em 0.7em;
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1e144a;
+  font-size: clamp(0.82rem, 10.5cqi, 1.2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.1px;
+  white-space: normal;
+  text-wrap: balance;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.22);
+}
+
+#view-home .stepping-island[data-step="theory"] .home-island-label    { --label-y: 78.5%; }
+#view-home .stepping-island[data-step="video"] .home-island-label     { --label-y: 78%; }
+#view-home .stepping-island[data-step="game"] .home-island-label      { --label-y: 72.8%; }
+#view-home .stepping-island[data-step="challenge"] .home-island-label { --label-y: 72.8%; }
+#view-home .stepping-island[data-step="treasure"] .home-island-label  { --label-y: 74.2%; }
+
+#view-home .stepping-island[data-step="theory"] .home-island-label,
+#view-home .stepping-island[data-step="video"] .home-island-label {
+  background: #f0fdf4;
+  color: #14532d;
+  border-color: #86efac;
+}
+
+#view-home .stepping-island[data-step="treasure"] .home-island-label {
+  background: #faf5ff;
+  color: #4c1d95;
+  border-color: #d8b4fe;
+}
+
+/* Phones / narrow tablets: parchment card with islands wrapping (no tiny row) */
+@container plan (max-width: 620px) {
+  .parchment-bg-image,
+  .stepping-path-graphic {
+    display: none;
+  }
+
+  .scroll-inner-content {
+    padding: 18px 14px 20px !important;
+  }
+
+  .scroll-header-bar {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .islands-stepping-row {
+    flex-wrap: wrap;
+    justify-content: center !important;
+    row-gap: 10px !important;
+  }
+
+  .stepping-island,
+  .stepping-island[data-step="treasure"] {
+    flex: 0 0 calc(33.333% - 8px) !important;
+    max-width: 170px !important;
+  }
+}
+
+@container plan (max-width: 380px) {
+  .stepping-island,
+  .stepping-island[data-step="treasure"] {
+    flex: 0 0 calc(50% - 6px) !important;
+  }
+}
+
+/* The wrapper itself gets the parchment look when the image is hidden */
+@media (max-width: 700px) {
+  #view-home .scroll-banner-wrapper {
+    background: linear-gradient(180deg, #fffaf0 0%, #fdf0d5 100%);
+    border: 3px solid #f2c46d;
+    border-radius: 24px;
+    box-shadow: 0 10px 24px rgba(180, 130, 40, 0.25), inset 0 2px 4px rgba(255, 255, 255, 0.8);
+  }
+}
+
+/* ==========================================================================
+   SUBJECTS + BOTTOM WIDGETS adapt to the home column width
+   ========================================================================== */
+#view-home.active {
+  container-type: inline-size;
+  container-name: home;
+}
+
+@container home (max-width: 900px) {
+  .bottom-tri-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .bottom-tri-row > .tri-widget-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@container home (max-width: 520px) {
+  .bottom-tri-row {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@container home (min-width: 600px) {
+  .subjects-grid-row {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  }
+}
+
+@container home (min-width: 400px) and (max-width: 599px) {
+  .subjects-grid-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+/* ==========================================================================
+   RIGHT COLUMN WIDGETS
+   ========================================================================== */
+.right-stats-panel {
+  min-width: 0;
+}
+
+.top-nav-header-row {
+  gap: 8px;
+}
+
+.student-profile-capsule {
+  min-width: 0;
+}
+
+/* Progress: name + % on one line, full-width bar underneath */
+.progress-details-body {
+  gap: 16px;
+}
+
+.donut-chart-box {
+  width: 110px;
+  height: 110px;
+}
+
+.subject-bars-list {
+  min-width: 0;
+  gap: 8px;
+}
+
+.bar-line-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 4px;
+}
+
+.bar-line-item .subject-info-col {
+  grid-column: 1;
+  grid-row: 1;
+  width: auto !important;
+  min-width: 0;
+}
+
+.bar-line-item .bar-pct-number {
+  grid-column: 2;
+  grid-row: 1;
+  width: auto;
+}
+
+.bar-line-item .bar-channel {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  height: 11px;
+}
+
+/* Streak: flame + label on top, 7-day tracker full width below */
+.widget-streak {
+  min-height: 0;
+  container-type: inline-size;
+}
+
+.streak-details-body {
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+  padding: 0;
+}
+
+.streak-flame-badge-wrap {
+  width: auto !important;
+  height: auto !important;
+  flex-direction: row !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.streak-flame-3d-img {
+  width: 48px !important;
+  height: 48px !important;
+}
+
+.streak-flame-label {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #ea580c;
+  white-space: nowrap;
+}
+
+.streak-days-pill-box {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 8px !important;
+  gap: 2px;
+}
+
+.streak-day-item {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.day-bubble {
+  width: clamp(24px, 8cqi, 32px);
+  height: clamp(24px, 8cqi, 32px);
+}
+
+/* ==========================================================================
+   LARGE LAPTOPS (1200px - 1480px)
+   ========================================================================== */
+@media (min-width: 1200px) and (max-width: 1480px) {
+  .lms-screen-container {
+    grid-template-columns: 220px minmax(0, 1fr) 340px;
+  }
+}
+
+/* ==========================================================================
+   SMALL LAPTOPS (993px - 1199px): icon-only sidebar rail
+   ========================================================================== */
+@media (min-width: 993px) and (max-width: 1199px) {
+  .lms-screen-container {
+    grid-template-columns: 92px minmax(0, 1fr) 300px;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .lms-screen-container.subview-active,
+  .dashboard-viewport.subview-active {
+    grid-template-columns: 92px minmax(0, 1fr) !important;
+  }
+
+  .sidebar-panel {
+    top: 12px;
+    height: calc(100vh - 24px);
+    padding: 16px 10px;
+  }
+
+  .brand-header {
+    justify-content: center;
+    padding: 0 0 14px 0;
+  }
+
+  .brand-titles,
+  .nav-pill span,
+  .sidebar-reading-fox {
+    display: none;
+  }
+
+  .nav-pill {
+    justify-content: center;
+    padding: 9px 0;
+    border-radius: 18px;
+  }
+
+  .nav-pill:hover {
+    transform: none;
+  }
+
+  .nav-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .stats-panel-widget {
+    padding: 14px;
+  }
+
+  .class-picker-btn {
+    padding: 5px 10px;
+    font-size: 0.88rem;
+  }
+
+  .profile-pic {
+    width: 38px;
+    height: 38px;
+  }
+
+  .p-name {
+    font-size: 0.95rem;
+  }
+
+  .p-pts {
+    font-size: 0.78rem;
+  }
+}
+
+/* ==========================================================================
+   TABLETS & PHONES (<= 992px)
+   ========================================================================== */
+@media (max-width: 992px) {
+  /* Drawer menu: bigger icons */
+  .sidebar-panel .nav-icon {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .sidebar-panel .nav-pill {
+    font-size: 1.05rem !important;
+    padding: 10px 16px !important;
+  }
+
+  .sidebar-panel .reading-fox-img {
+    width: 120px !important;
+  }
+
+  #view-home.active {
+    gap: 16px;
+  }
+
+  #view-home .scroll-banner-wrapper,
+  #view-home .subjects-section-card {
+    margin: 0 !important;
+  }
+
+  /* Undo old fixed-height / horizontal-scroll rules for the plan */
+  #view-home .scroll-banner-wrapper {
+    height: auto !important;
+  }
+
+  #view-home .scroll-inner-content {
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  #view-home .scroll-header-bar {
+    margin-top: 0 !important;
+  }
+
+  #view-home .scroll-title-badge h2 {
+    font-size: clamp(1.3rem, 4.2cqi, 1.9rem) !important;
+  }
+
+  #view-home .target-dart-icon {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  #view-home .meter-label {
+    font-size: 1rem !important;
+  }
+
+  #view-home .custom-progress-bar-wrap {
+    width: clamp(120px, 24cqi, 190px) !important;
+  }
+
+  #view-home .islands-stepping-row {
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+
+  #view-home .stepping-island {
+    width: auto !important;
+    height: auto !important;
+  }
+
+  /* Right column widgets: 2-up grid on tablets, single column on phones */
+  .lms-screen-container:not(.subview-active) .right-stats-panel,
+  .dashboard-viewport:not(.subview-active) .right-stats-panel {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    align-items: start;
+  }
+
+  .right-stats-panel .top-nav-header-row {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .banner-section {
+    padding: 18px 14px 16px !important;
+  }
+
+  .stats-capsule-bar {
+    width: 100%;
+    padding: 8px 10px;
+    column-gap: 10px;
+  }
+
+  .stat-unit {
+    justify-content: flex-start !important;
+  }
+
+  .stat-unit img,
+  .stat-unit-icon {
+    width: 28px !important;
+    height: 28px !important;
+  }
+
+  .stat-num {
+    font-size: 1rem !important;
+  }
+
+  .stat-txt {
+    font-size: 0.7rem !important;
+  }
+
+  .stat-unit-info {
+    text-align: left !important;
+  }
+
+  .welcome-heading {
+    font-size: 1.6rem;
+  }
+
+  .welcome-subheading {
+    font-size: 0.95rem;
+  }
+
+  .stats-panel-widget {
+    overflow: visible !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .welcome-heading {
+    font-size: 1.35rem;
+  }
+}
+
+/* Tablet: progress card spans two rows so streak + achievements stack beside it */
+@media (min-width: 641px) and (max-width: 992px) {
+  .dashboard-viewport:not(.subview-active) .right-stats-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .right-stats-panel .widget-progress {
+    grid-row: span 2;
+  }
+}
+
+/* Very small phones: keep subjects as a compact 2-column grid */
+@media (max-width: 399px) {
+  .subjects-grid-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .subject-card-box {
+    flex-direction: column !important;
+    justify-content: center !important;
+    min-height: 100px !important;
+    padding: 10px 6px !important;
+    gap: 6px !important;
+  }
+
+  .subject-card-title {
+    text-align: center !important;
+  }
+}
