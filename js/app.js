@@ -237,7 +237,7 @@ function initNav() {
 
       if (href === '#home') switchView('home');
       else if (href === '#learning') switchView('learning-subjects');
-      else if (href === '#quizzes') switchView('quiz');
+      else if (href === '#quizzes') { switchView('quiz'); if (typeof qzStopTimer === 'function') qzStopTimer(); setQuizScreen(1); }
       else if (href === '#assignments') switchView('assignments');
       else if (href === '#live') switchView('live-classes');
       else if (href === '#progress') switchView('progress');
@@ -258,7 +258,7 @@ function initNav() {
 
       if (href === '#home') switchView('home');
       else if (href === '#learning') switchView('learning-subjects');
-      else if (href === '#quizzes') switchView('quiz');
+      else if (href === '#quizzes') { switchView('quiz'); if (typeof qzStopTimer === 'function') qzStopTimer(); setQuizScreen(1); }
       else if (href === '#assignments') switchView('assignments');
       else if (href === '#live') switchView('live-classes');
       else if (href === '#progress') switchView('progress');
@@ -837,23 +837,42 @@ function initChapterJourneyFlow() {
   // Step 6 (Game Practice): Interactive Answer Cards 5, 6, 7
   const gameOptCards = document.querySelectorAll('.game-opt-card');
   const btnContinueGame = document.getElementById('btnContinueGame');
-  const gameScoreEl = document.getElementById('gamePracticeScore');
   gameOptCards.forEach(card => {
     card.addEventListener('click', () => {
-      const ans = card.getAttribute('data-ans');
-      if (ans === '6') {
+      const isCorrect = card.getAttribute('data-ans') === '6';
+      const scoreEl = document.getElementById('gamePracticeScore');
+      const feedbackEl = document.getElementById('gameFeedbackMsg');
+
+      // Clear any previous choice so every option can be picked again
+      gameOptCards.forEach(c => {
+        c.classList.remove('opt-correct-glow', 'opt-wrong', 'opt-shake');
+        c.setAttribute('aria-pressed', 'false');
+      });
+      card.setAttribute('aria-pressed', 'true');
+
+      if (isCorrect) {
         playSound('celebration');
         const rect = card.getBoundingClientRect();
         triggerConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
         card.classList.add('opt-correct-glow');
-        if (gameScoreEl) gameScoreEl.innerText = 'Score: 3 / 5';
-        if (btnContinueGame) {
-          btnContinueGame.style.display = 'inline-block';
+        if (scoreEl) scoreEl.innerText = 'Score: 3 / 5';
+        if (feedbackEl) {
+          feedbackEl.textContent = 'Great job! 4 + 2 = 6 🎉';
+          feedbackEl.className = 'game-feedback-msg is-correct';
         }
+        if (btnContinueGame) btnContinueGame.style.display = 'inline-block';
       } else {
         playSound('pop');
+        card.classList.add('opt-wrong');
+        void card.offsetWidth; // restart the shake animation
         card.classList.add('opt-shake');
         setTimeout(() => card.classList.remove('opt-shake'), 400);
+        if (scoreEl) scoreEl.innerText = 'Score: 2 / 5';
+        if (feedbackEl) {
+          feedbackEl.textContent = 'Oops! Not quite. Try again 💪';
+          feedbackEl.className = 'game-feedback-msg is-wrong';
+        }
+        if (btnContinueGame) btnContinueGame.style.display = 'none';
       }
     });
   });
@@ -946,6 +965,7 @@ function setJourneyStage(stageNum) {
   } else if (stageNum === 4) {
     switchView('video-lesson');
   } else if (stageNum === 6) {
+    resetGamePractice();
     switchView('game-practice');
   } else if (stageNum === 8) {
     switchView('class-challenge');
@@ -1086,136 +1106,496 @@ function renderJourneyStage(stageNum) {
 }
 
 // ==========================================================================
-// QUIZZES 9-SCREEN MASTER FLOW CONTROLLER
+// QUIZZES: 9-SCREEN FLOW WITH A REAL QUIZ ENGINE
 // ==========================================================================
+function qzAddQ(a, b) {
+  return {
+    q: `What is ${a} + ${b} ?`,
+    answer: a + b,
+    equation: `${a} + ${b} = ${a + b}`,
+    explain: `${a} + ${b} means we add ${a} and ${b}.<br>So, <strong>${a} + ${b} = ${a + b}</strong>`
+  };
+}
+
+const QUIZ_BANK = {
+  addition: {
+    title: 'Chapter Quiz – Addition',
+    crumbParent: 'Maths',
+    crumb: 'Chapter 2 – Addition',
+    hud: 'Maths – Addition',
+    historyName: 'Addition – Chapter Quiz',
+    questions: [
+      qzAddQ(4, 3), qzAddQ(5, 2), qzAddQ(6, 3), qzAddQ(8, 4), qzAddQ(7, 5),
+      qzAddQ(9, 6), qzAddQ(12, 5), qzAddQ(15, 4), qzAddQ(23, 14), qzAddQ(36, 21)
+    ]
+  },
+  numbers: {
+    title: 'Chapter Quiz – Numbers and Place Value',
+    crumbParent: 'Maths',
+    crumb: 'Chapter 1 – Numbers and Place Value',
+    hud: 'Maths – Numbers',
+    historyName: 'Numbers – Chapter Quiz',
+    questions: [
+      { q: 'What number comes after 99 ?', answer: 100, options: [98, 100, 101, 90], equation: 'After 99 comes 100', explain: 'When we count 97, 98, 99… the next number is <strong>100</strong>.' },
+      { q: 'What is the place value of 5 in 352 ?', answer: 50, options: [5, 50, 500, 35], equation: '5 in 352 = 50', explain: 'In 352, the 5 is in the <strong>tens</strong> place, so its value is 5 tens = <strong>50</strong>.' },
+      { q: 'Which number is the biggest ?', answer: 503, options: [305, 350, 503, 53], equation: '503 is the biggest', explain: 'Compare the hundreds first: 5 hundreds is more than 3 hundreds, so <strong>503</strong> is the biggest.' },
+      { q: 'Which number is the smallest ?', answer: 199, options: [199, 209, 290, 921], equation: '199 is the smallest', explain: '199 has only 1 hundred, fewer than the others, so <strong>199</strong> is the smallest.' },
+      { q: 'How many tens are in 70 ?', answer: 7, options: [7, 70, 10, 17], equation: '70 = 7 tens', explain: '70 is made of 7 groups of 10, so there are <strong>7 tens</strong>.' },
+      { q: 'What number is 4 hundreds, 2 tens and 6 ones ?', answer: 426, options: [246, 426, 642, 462], equation: '400 + 20 + 6 = 426', explain: '4 hundreds = 400, 2 tens = 20, 6 ones = 6. Together: <strong>426</strong>.' },
+      { q: 'What number comes just before 300 ?', answer: 299, options: [301, 290, 299, 200], equation: 'Before 300 comes 299', explain: 'Counting backwards from 300, the number just before is <strong>299</strong>.' },
+      { q: 'What is the place value of 8 in 816 ?', answer: 800, options: [8, 80, 800, 16], equation: '8 in 816 = 800', explain: 'The 8 is in the <strong>hundreds</strong> place, so its value is <strong>800</strong>.' },
+      { q: 'Which number is even ?', answer: 48, options: [35, 48, 57, 91], equation: '48 is even', explain: 'Even numbers end in 0, 2, 4, 6 or 8. <strong>48</strong> ends in 8, so it is even.' },
+      { q: 'What is 10 more than 245 ?', answer: 255, options: [246, 255, 345, 235], equation: '245 + 10 = 255', explain: 'Adding 10 increases the tens digit by 1: 245 → <strong>255</strong>.' }
+    ]
+  },
+  weekly: {
+    title: 'Weekly Challenge',
+    crumbParent: 'Quizzes',
+    crumb: 'Weekly Challenge',
+    hud: 'Weekly Challenge',
+    historyName: 'Weekly Challenge',
+    questions: [
+      qzAddQ(9, 8),
+      { q: 'What is 15 − 7 ?', answer: 8, equation: '15 − 7 = 8', explain: 'Start at 15 and count back 7: 14, 13, 12, 11, 10, 9, 8. So <strong>15 − 7 = 8</strong>.' },
+      { q: 'What is 3 × 4 ?', answer: 12, equation: '3 × 4 = 12', explain: '3 × 4 means 3 groups of 4: 4 + 4 + 4 = <strong>12</strong>.' },
+      { q: 'What is 20 − 9 ?', answer: 11, equation: '20 − 9 = 11', explain: 'Take 10 from 20 to get 10, then add 1 back: <strong>11</strong>.' },
+      qzAddQ(25, 13),
+      { q: 'What is 5 × 2 ?', answer: 10, equation: '5 × 2 = 10', explain: '5 × 2 means 5 groups of 2: 2 + 2 + 2 + 2 + 2 = <strong>10</strong>.' },
+      { q: 'What is 50 − 20 ?', answer: 30, equation: '50 − 20 = 30', explain: '5 tens take away 2 tens leaves 3 tens = <strong>30</strong>.' },
+      qzAddQ(46, 32),
+      { q: 'What is 12 ÷ 3 ?', answer: 4, equation: '12 ÷ 3 = 4', explain: 'Share 12 into 3 equal groups: each group gets <strong>4</strong>.' },
+      { q: 'What is double 15 ?', answer: 30, equation: '15 + 15 = 30', explain: 'Double means add the number to itself: 15 + 15 = <strong>30</strong>.' }
+    ]
+  }
+};
+
+const QZ_TIME_LIMIT = 600; // 10 minutes
+const QZ_HISTORY_KEY = 'lu_quiz_history_v1';
+const QZ_SEED_HISTORY = [
+  { name: 'Addition – Chapter Quiz', score: 8, total: 10, date: '19 Nov 2026', correct: 8, wrong: 2, time: 456 },
+  { name: 'Numbers – Chapter Quiz', score: 10, total: 10, date: '16 Nov 2026', correct: 10, wrong: 0, time: 384 },
+  { name: 'Weekly Challenge', score: 7, total: 10, date: '14 Nov 2026', correct: 7, wrong: 3, time: 512 },
+  { name: 'Subtraction – Practice', score: 9, total: 10, date: '12 Nov 2026', correct: 9, wrong: 1, time: 421 }
+];
+
+const qzState = {
+  quizKey: 'addition',
+  mode: 'chapter',
+  questions: [],   // [{...question, options:[...]}]
+  answers: [],     // chosen value per question (or null)
+  index: 0,
+  selected: null,
+  reviewing: false,
+  finished: false,
+  startedAt: 0,
+  remaining: QZ_TIME_LIMIT,
+  timer: null,
+  lastResult: null
+};
+
 let currentQuizScreen = 1;
-let quizTimerInterval = null;
-let quizTimeRemaining = 504; // 08:24
+let qzInitialised = false;
+
+function qzShuffle(list) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function qzBuildOptions(question) {
+  if (question.options) return qzShuffle(question.options);
+  const ans = question.answer;
+  const pool = new Set([ans]);
+  const deltas = qzShuffle([-2, -1, 1, 2, 3, -3, 10, -10]);
+  for (const d of deltas) {
+    if (pool.size >= 4) break;
+    if (ans + d > 0) pool.add(ans + d);
+  }
+  return qzShuffle([...pool]);
+}
+
+function qzFormatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function qzEl(id) { return document.getElementById(id); }
 
 function initQuizFlow() {
-  // Navigation pill strip clicks
-  const pills = document.querySelectorAll('.quiz-nav-pill');
-  pills.forEach(pill => {
-    pill.addEventListener('click', () => {
-      const step = parseInt(pill.getAttribute('data-quiz-step'), 10);
-      playSound('pop');
-      setQuizScreen(step);
-    });
-  });
+  if (qzInitialised) return; // guard against being called twice
+  qzInitialised = true;
 
-  // Reset button
-  const btnReset = document.getElementById('btnResetQuizFlow');
-  if (btnReset) {
-    btnReset.addEventListener('click', () => {
-      playSound('pop');
-      setQuizScreen(1);
-    });
-  }
+  const view = document.getElementById('view-quiz');
+  if (!view) return;
 
-  // Delegated clicks for all elements with [data-quiz-nav]
-  document.addEventListener('click', (e) => {
-    const trigger = e.target.closest('[data-quiz-nav]');
-    if (trigger) {
-      e.preventDefault();
-      const targetScreen = parseInt(trigger.getAttribute('data-quiz-nav'), 10);
+  view.addEventListener('click', (e) => {
+    const go = e.target.closest('[data-qz-go]');
+    if (go) {
       playSound('pop');
-      setQuizScreen(targetScreen);
+      const target = parseInt(go.getAttribute('data-qz-go'), 10);
+      if (target === 1 || target === 2 || target === 3) qzStopTimer();
+      setQuizScreen(target);
+      return;
+    }
+
+    const btn = e.target.closest('[data-qz-action]');
+    if (!btn || btn.disabled) return;
+    const action = btn.getAttribute('data-qz-action');
+
+    switch (action) {
+      case 'mode':
+        playSound('pop');
+        qzState.mode = btn.getAttribute('data-mode');
+        qzEl('qzModeCrumb').textContent = qzState.mode === 'practice' ? 'Practice Quiz' : 'Chapter Quiz';
+        setQuizScreen(2);
+        break;
+      case 'weekly':
+        playSound('pop');
+        qzPrepareQuiz('weekly');
+        break;
+      case 'results':
+        playSound('pop');
+        qzRenderHistory();
+        setQuizScreen(9);
+        break;
+      case 'subject':
+        if (btn.getAttribute('data-subject') === 'maths') {
+          playSound('pop');
+          setQuizScreen(3);
+        } else {
+          playSound('pop');
+          const name = btn.querySelector('span').textContent;
+          showModal(`📚 ${name} Quizzes`, `${name} quizzes are coming soon! Try the Maths quizzes for now.`);
+        }
+        break;
+      case 'chapter':
+        playSound('pop');
+        qzPrepareQuiz(btn.getAttribute('data-quiz'));
+        break;
+      case 'locked':
+        playSound('pop');
+        showModal('🔒 Chapter Locked', `${btn.getAttribute('data-chapter')} is locked. Finish Chapter 2 – Addition to unlock it!`);
+        break;
+      case 'start':
+      case 'retry':
+        playSound('chime');
+        qzStartQuiz();
+        break;
+      case 'select':
+        qzSelectOption(btn);
+        break;
+      case 'next':
+        qzNext();
+        break;
+      case 'prev':
+        qzPrev();
+        break;
+      case 'continue':
+        qzContinue();
+        break;
+      case 'review':
+        playSound('pop');
+        qzStartReview();
+        break;
+      case 'history-view':
+        playSound('pop');
+        qzShowHistoryEntry(parseInt(btn.getAttribute('data-index'), 10));
+        break;
     }
   });
 
-  // Screen 5: Answer Card selection
-  const ansCards = document.querySelectorAll('.quiz-answer-card');
-  ansCards.forEach(card => {
-    card.addEventListener('click', () => {
-      playSound('pop');
-      ansCards.forEach(c => {
-        c.classList.remove('selected-answer');
-        const badge = c.querySelector('.ans-check-badge');
-        if (badge) badge.remove();
-      });
-      card.classList.add('selected-answer');
-      const badge = document.createElement('span');
-      badge.className = 'ans-check-badge';
-      badge.innerText = '✓';
-      card.appendChild(badge);
-    });
-  });
-
-  // Screen 5: Submit & Proceed
-  const btnProceed = document.getElementById('btnQuizProceed');
-  if (btnProceed) {
-    btnProceed.addEventListener('click', () => {
-      const selected = document.querySelector('.quiz-answer-card.selected-answer');
-      const val = selected ? selected.getAttribute('data-answer-val') : '7';
-      if (val === '7') {
-        playSound('celebration');
-        setQuizScreen(6); // Correct Answer
-      } else {
-        playSound('pop');
-        setQuizScreen(7); // Incorrect Answer
-      }
-    });
-  }
-
-  // Start Live Timer
-  startQuizTimer();
+  qzRenderHistory();
 }
 
 function setQuizScreen(screenNum) {
   currentQuizScreen = screenNum;
-
-  // Update nav pills
-  document.querySelectorAll('.quiz-nav-pill').forEach(pill => {
-    const s = parseInt(pill.getAttribute('data-quiz-step'), 10);
-    if (s === screenNum) {
-      pill.classList.add('active-quiz-stage');
-    } else {
-      pill.classList.remove('active-quiz-stage');
-    }
+  document.querySelectorAll('#view-quiz .qz-screen').forEach(panel => {
+    panel.classList.toggle('is-active', parseInt(panel.getAttribute('data-qz-screen'), 10) === screenNum);
   });
-
-  // Toggle active screen panel
-  document.querySelectorAll('.quiz-screen-panel').forEach(panel => {
-    const s = parseInt(panel.getAttribute('data-quiz-screen'), 10);
-    if (s === screenNum) {
-      panel.classList.add('active-quiz-screen');
-    } else {
-      panel.classList.remove('active-quiz-screen');
-    }
-  });
-
-  // Screen-specific triggers
-  if (screenNum === 6) {
-    // Correct feedback: celebration confetti!
-    playSound('celebration');
-    triggerConfetti(window.innerWidth / 2, window.innerHeight / 2 - 50);
-  } else if (screenNum === 8) {
-    // Quiz completed: big celebration!
-    playSound('celebration');
-    triggerConfetti(window.innerWidth / 2 - 100, window.innerHeight / 2);
-    triggerConfetti(window.innerWidth / 2 + 100, window.innerHeight / 2);
-  }
-
-  // Scroll main panel to top smoothly
   const panel = document.querySelector('.main-dashboard-panel');
   if (panel) panel.scrollTop = 0;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function startQuizTimer() {
-  if (quizTimerInterval) clearInterval(quizTimerInterval);
-  quizTimeRemaining = 504; // 08:24
-  const timerEl = document.getElementById('quizLiveTimer');
+function qzPrepareQuiz(key) {
+  const quiz = QUIZ_BANK[key];
+  if (!quiz) return;
+  qzState.quizKey = key;
+  qzEl('qzInstrTitle').textContent = qzState.mode === 'practice' && key !== 'weekly'
+    ? quiz.title.replace('Chapter Quiz', 'Practice Quiz')
+    : quiz.title;
+  qzEl('qzInstrCrumb').textContent = quiz.crumb;
+  const parent = qzEl('qzInstrCrumbParent');
+  parent.textContent = quiz.crumbParent;
+  parent.setAttribute('data-qz-go', key === 'weekly' ? '1' : '3');
+  qzEl('qzInstrCount').textContent = quiz.questions.length;
+  qzEl('qzInstrMarks').textContent = quiz.questions.length;
+  setQuizScreen(4);
+}
 
-  quizTimerInterval = setInterval(() => {
-    if (quizTimeRemaining > 0) {
-      quizTimeRemaining--;
-      const mins = Math.floor(quizTimeRemaining / 60);
-      const secs = quizTimeRemaining % 60;
-      if (timerEl) {
-        timerEl.innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-      }
+function qzStartQuiz() {
+  const quiz = QUIZ_BANK[qzState.quizKey];
+  qzState.questions = quiz.questions.map(q => ({ ...q, options: qzBuildOptions(q) }));
+  qzState.answers = quiz.questions.map(() => null);
+  qzState.index = 0;
+  qzState.selected = null;
+  qzState.reviewing = false;
+  qzState.finished = false;
+  qzState.startedAt = Date.now();
+  qzState.remaining = QZ_TIME_LIMIT;
+  qzEl('qzHudSubject').textContent = quiz.hud;
+  qzStartTimer();
+  qzRenderQuestion();
+  setQuizScreen(5);
+}
+
+function qzStartTimer() {
+  qzStopTimer();
+  const timerText = qzEl('qzTimerText');
+  const timerPill = qzEl('qzHudTimer');
+  timerPill.hidden = false;
+  timerText.textContent = qzFormatTime(qzState.remaining);
+  timerPill.classList.remove('is-low');
+  qzState.timer = setInterval(() => {
+    qzState.remaining = Math.max(0, qzState.remaining - 1);
+    timerText.textContent = qzFormatTime(qzState.remaining);
+    timerPill.classList.toggle('is-low', qzState.remaining <= 60);
+    if (qzState.remaining === 0) {
+      qzStopTimer();
+      showModal('⏰ Time is up!', 'Great effort! Let\'s see how you did.');
+      qzFinish();
     }
   }, 1000);
+}
+
+function qzStopTimer() {
+  if (qzState.timer) clearInterval(qzState.timer);
+  qzState.timer = null;
+}
+
+function qzRenderQuestion() {
+  const q = qzState.questions[qzState.index];
+  const total = qzState.questions.length;
+  const answered = qzState.answers[qzState.index];
+  const locked = qzState.reviewing || answered !== null;
+
+  qzEl('qzQuestionText').textContent = q.q;
+  qzEl('qzHudCounter').textContent = `${qzState.reviewing ? 'Review ' : 'Q '}${qzState.index + 1} of ${total}`;
+  qzEl('qzHudTimer').hidden = qzState.reviewing;
+
+  // progress dots
+  qzEl('qzDots').innerHTML = qzState.questions.map((item, i) => {
+    const a = qzState.answers[i];
+    let cls = 'qz-dot';
+    if (a !== null) cls += a === item.answer ? ' dot-right' : ' dot-wrong';
+    if (i === qzState.index) cls += ' dot-current';
+    return `<span class="${cls}"></span>`;
+  }).join('');
+
+  // options
+  qzState.selected = locked ? answered : null;
+  qzEl('qzOptions').innerHTML = q.options.map(opt => {
+    let cls = 'qz-option';
+    if (locked) {
+      if (opt === q.answer) cls += ' is-right';
+      else if (opt === answered) cls += ' is-wrong';
+    }
+    return `<button class="${cls}" data-qz-action="select" data-value="${opt}" ${locked ? 'disabled' : ''} aria-pressed="false">${opt}</button>`;
+  }).join('');
+
+  const note = qzEl('qzReviewNote');
+  if (locked) {
+    const right = answered === q.answer;
+    note.hidden = false;
+    note.className = 'qz-review-note ' + (right ? 'note-right' : 'note-wrong');
+    note.innerHTML = answered === null
+      ? `⏰ Not answered. The correct answer is <strong>${q.answer}</strong>.`
+      : right
+        ? `✓ You answered <strong>${answered}</strong> — correct!`
+        : `✕ You answered <strong>${answered}</strong>. The correct answer is <strong>${q.answer}</strong>.`;
+  } else {
+    note.hidden = true;
+  }
+
+  const nextBtn = qzEl('qzNextBtn');
+  nextBtn.disabled = !locked;
+  const isLast = qzState.index === total - 1;
+  nextBtn.textContent = qzState.reviewing && isLast ? 'Back to Results ›' : 'Next ›';
+}
+
+function qzSelectOption(btn) {
+  playSound('pop');
+  qzState.selected = Number(btn.getAttribute('data-value'));
+  document.querySelectorAll('#qzOptions .qz-option').forEach(b => {
+    const on = b === btn;
+    b.classList.toggle('is-selected', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  qzEl('qzNextBtn').disabled = false;
+}
+
+function qzNext() {
+  const total = qzState.questions.length;
+  const answered = qzState.answers[qzState.index];
+
+  if (qzState.reviewing) {
+    if (qzState.index < total - 1) { qzState.index++; qzRenderQuestion(); }
+    else setQuizScreen(8);
+    return;
+  }
+
+  // Already answered (user came back with Previous): just move forward
+  if (answered !== null) {
+    qzGoToNextUnanswered();
+    return;
+  }
+
+  if (qzState.selected === null) return;
+  const q = qzState.questions[qzState.index];
+  qzState.answers[qzState.index] = qzState.selected;
+
+  const isLastPending = qzState.answers.every(a => a !== null);
+  document.querySelectorAll('#view-quiz .qz-continue-label').forEach(el => {
+    el.textContent = isLastPending ? 'See My Score' : 'Next Question';
+  });
+
+  if (qzState.selected === q.answer) {
+    qzEl('qzCorrectEquation').textContent = q.equation;
+    setQuizScreen(6);
+    playSound('celebration');
+    triggerConfetti(window.innerWidth / 2, window.innerHeight / 2 - 50);
+  } else {
+    playSound('pop');
+    qzEl('qzCorrectAnswer').textContent = q.answer;
+    qzEl('qzExplainText').innerHTML = q.explain;
+    setQuizScreen(7);
+  }
+}
+
+function qzGoToNextUnanswered() {
+  const next = qzState.answers.findIndex((a, i) => a === null && i > qzState.index);
+  const any = next !== -1 ? next : qzState.answers.findIndex(a => a === null);
+  if (any === -1) { qzFinish(); return; }
+  qzState.index = any;
+  qzRenderQuestion();
+  setQuizScreen(5);
+}
+
+function qzContinue() {
+  playSound('pop');
+  if (qzState.answers.every(a => a !== null)) qzFinish();
+  else qzGoToNextUnanswered();
+}
+
+function qzPrev() {
+  playSound('pop');
+  if (qzState.index > 0) {
+    qzState.index--;
+    qzRenderQuestion();
+  } else if (qzState.reviewing) {
+    setQuizScreen(8);
+  } else {
+    qzStopTimer();
+    setQuizScreen(4);
+  }
+}
+
+function qzFinish() {
+  if (qzState.finished) return;
+  qzState.finished = true;
+  qzStopTimer();
+  const quiz = QUIZ_BANK[qzState.quizKey];
+  const total = qzState.questions.length;
+  const correct = qzState.questions.filter((q, i) => qzState.answers[i] === q.answer).length;
+  const time = Math.min(QZ_TIME_LIMIT, Math.round((Date.now() - qzState.startedAt) / 1000));
+  const now = new Date();
+  const date = now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  const name = qzState.mode === 'practice' && qzState.quizKey !== 'weekly'
+    ? quiz.historyName.replace('Chapter Quiz', 'Practice')
+    : quiz.historyName;
+
+  const result = {
+    name, score: correct, total, date, correct, wrong: total - correct, time,
+    title: qzEl('qzInstrTitle').textContent,
+    questions: qzState.questions.map(q => ({ q: q.q, answer: q.answer, options: q.options, equation: q.equation, explain: q.explain })),
+    answers: qzState.answers.slice()
+  };
+  qzState.lastResult = result;
+
+  const history = qzLoadHistory();
+  history.unshift(result);
+  qzSaveHistory(history.slice(0, 20));
+
+  qzRenderResult(result, true);
+  setQuizScreen(8);
+  playSound('celebration');
+  triggerConfetti(window.innerWidth / 2 - 100, window.innerHeight / 2);
+  triggerConfetti(window.innerWidth / 2 + 100, window.innerHeight / 2);
+}
+
+function qzRenderResult(result, canReview) {
+  qzEl('qzResultTitle').textContent = result.title || result.name;
+  qzEl('qzScoreText').textContent = `${result.score} / ${result.total}`;
+  qzEl('qzStatCorrect').textContent = result.correct;
+  qzEl('qzStatWrong').textContent = result.wrong;
+  qzEl('qzStatTime').textContent = qzFormatTime(result.time);
+  const pct = result.score / result.total;
+  const stars = pct >= 0.9 ? 3 : pct >= 0.6 ? 2 : pct >= 0.3 ? 1 : 0;
+  qzEl('qzScoreStars').innerHTML = [0, 1, 2].map(i => `<span class="qz-star ${i < stars ? 'on' : ''}">★</span>`).join('');
+  qzEl('qzScoreMsg').textContent = stars === 3 ? 'Superstar! 🌟' : stars === 2 ? 'Great work! 👏' : stars === 1 ? 'Good try! Keep practising 💪' : 'Let\'s practise and try again 💪';
+  qzEl('qzReviewBtn').hidden = !canReview;
+}
+
+function qzStartReview() {
+  const result = qzState.lastResult;
+  if (!result) return;
+  qzState.questions = result.questions;
+  qzState.answers = result.answers.slice();
+  qzState.reviewing = true;
+  qzState.index = 0;
+  qzRenderQuestion();
+  setQuizScreen(5);
+}
+
+function qzLoadHistory() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(QZ_HISTORY_KEY));
+    if (Array.isArray(saved)) return saved;
+  } catch (e) { /* ignore */ }
+  return QZ_SEED_HISTORY.slice();
+}
+
+function qzSaveHistory(list) {
+  try { localStorage.setItem(QZ_HISTORY_KEY, JSON.stringify(list)); } catch (e) { /* ignore */ }
+}
+
+function qzRenderHistory() {
+  const body = qzEl('qzHistoryBody');
+  if (!body) return;
+  const history = qzLoadHistory();
+  body.innerHTML = history.map((h, i) => {
+    const pct = h.score / h.total;
+    const cls = pct >= 0.8 ? 'score-green' : pct >= 0.5 ? 'score-orange' : 'score-red';
+    return `<tr>
+      <td class="qz-td-name">${h.name}</td>
+      <td><span class="qz-score-pill ${cls}">${h.score} / ${h.total}</span></td>
+      <td class="qz-td-date">${h.date}</td>
+      <td><button class="qz-view-btn" data-qz-action="history-view" data-index="${i}">View ›</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function qzShowHistoryEntry(i) {
+  const entry = qzLoadHistory()[i];
+  if (!entry) return;
+  const canReview = Array.isArray(entry.questions) && Array.isArray(entry.answers);
+  if (canReview) qzState.lastResult = entry;
+  qzRenderResult(entry, canReview);
+  setQuizScreen(8);
 }
 
 // ==========================================================================
@@ -1551,3 +1931,116 @@ function initAiBuddyFlow() {
     });
   }
 }
+
+// Reset Game Practice so no answer is pre-selected when the screen opens
+function resetGamePractice() {
+  document.querySelectorAll('.game-opt-card').forEach(c => {
+    c.classList.remove('opt-correct-glow', 'opt-wrong', 'opt-shake');
+    c.setAttribute('aria-pressed', 'false');
+  });
+  const scoreEl = document.getElementById('gamePracticeScore');
+  if (scoreEl) scoreEl.innerText = 'Score: 2 / 5';
+  const feedbackEl = document.getElementById('gameFeedbackMsg');
+  if (feedbackEl) {
+    feedbackEl.textContent = 'Tap the right answer!';
+    feedbackEl.className = 'game-feedback-msg';
+  }
+  const btnContinueGame = document.getElementById('btnContinueGame');
+  if (btnContinueGame) btnContinueGame.style.display = 'none';
+}
+
+// ==========================================================================
+// FIT-TO-FRAME: on laptops/desktops every flow screen (My Learning, Quizzes,
+// Assignments, Live Classes, Progress, Achievements, AI Buddy) fits inside
+// the window with no page scrollbar. Screens taller than the frame are
+// scaled down evenly. Home and phones/tablets keep normal scrolling.
+// ==========================================================================
+(function initFitFrame() {
+  const MIN_SCALE = 0.6;
+  let queued = false;
+
+  function fitActiveView() {
+    queued = false;
+    const html = document.documentElement;
+    const viewport = document.querySelector('.dashboard-viewport');
+    const panel = document.querySelector('.main-dashboard-panel');
+    if (!viewport || !panel) return;
+    const view = panel.querySelector('.app-view.active');
+
+    document.querySelectorAll('.app-view').forEach(v => {
+      if (v !== view && v.style.zoom) v.style.zoom = '';
+    });
+
+    const enabled = window.innerWidth > 992 && viewport.classList.contains('subview-active');
+    html.classList.toggle('fit-frame', enabled);
+    if (!view) return;
+    if (!enabled) {
+      if (view.style.zoom) view.style.zoom = '';
+      return;
+    }
+
+    view.style.zoom = '';
+    const availH = panel.clientHeight;
+    const availW = panel.clientWidth;
+    const needH = Math.max(view.scrollHeight, view.getBoundingClientRect().height);
+    const needW = Math.max(view.scrollWidth, availW);
+    let scale = Math.min(1, availH / needH, availW / needW);
+
+    if (scale < 0.999) {
+      scale = Math.max(MIN_SCALE, Math.floor(scale * 1000) / 1000);
+      view.style.zoom = String(scale);
+      // second pass in case rounding or wrapped text still overflows
+      if (panel.scrollHeight > panel.clientHeight + 1 && scale > MIN_SCALE) {
+        const extra = panel.clientHeight / panel.scrollHeight;
+        view.style.zoom = String(Math.max(MIN_SCALE, Math.floor(scale * extra * 1000) / 1000));
+      }
+    }
+    panel.scrollTop = 0;
+  }
+
+  function queueFit() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(fitActiveView);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const panel = document.querySelector('.main-dashboard-panel');
+    const viewport = document.querySelector('.dashboard-viewport');
+    if (!panel || !viewport) return;
+
+    const isElement = n => n.nodeType === 1;
+    const observer = new MutationObserver(mutations => {
+      for (const m of mutations) {
+        if (m.type === 'attributes') {
+          // ignore the zoom we set ourselves
+          if (m.attributeName === 'style' && m.target.classList && m.target.classList.contains('app-view')) continue;
+          queueFit();
+          return;
+        }
+        if (m.type === 'childList' && ([...m.addedNodes].some(isElement) || [...m.removedNodes].some(isElement))) {
+          queueFit();
+          return;
+        }
+      }
+    });
+    observer.observe(panel, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
+    observer.observe(viewport, { attributes: true, attributeFilter: ['class'] });
+
+    // images and web fonts change heights after they load
+    panel.addEventListener('load', queueFit, true);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueFit);
+    window.addEventListener('resize', queueFit);
+    queueFit();
+  });
+
+  window.fitActiveView = fitActiveView;
+})();
+
+// My Learning landing: subject cards open the chapter list
+document.addEventListener('click', (e) => {
+  const card = e.target.closest('[data-learn-subject]');
+  if (!card) return;
+  playSound('chime');
+  switchView('chapter-list');
+});

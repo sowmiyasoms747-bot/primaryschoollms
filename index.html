@@ -22,7 +22,7 @@
     </div>
     <div class="mobile-header-actions">
       <button class="mobile-sound-btn" id="mobileSoundBtn" title="Toggle Sound">🔊</button>
-      <img src="assets/characters/aarav_avatar_clean.png" alt="Aarav K." class="mobile-user-avatar">
+      <img src="assets/characters/aarav_avatar.png" alt="Aarav K." class="mobile-user-avatar">
     </div>
   </header>
 
@@ -389,63 +389,47 @@
            VIEW 2: MY LEARNING - SUBJECTS
            ==================================================================== -->
       <section class="app-view" id="view-learning-subjects">
-        <div class="view-header-card">
-          <div class="view-header-title-group">
-            <img src="assets/icons/nav_learning_3d.png" alt="My Learning" class="view-header-icon">
-            <div>
-              <h1 class="view-heading">My Learning</h1>
-              <p class="view-subheading">Choose a subject to start learning</p>
+        <div class="hub-screen">
+          <div class="qz-card qz-dashboard hub-card">
+            <div class="qz-dash-head">
+              <img src="assets/signs/my_learning_sign.png" alt="My Learning" class="qz-wood-sign">
+              <p class="qz-tagline">Choose a subject and start your learning adventure!</p>
             </div>
-          </div>
-        </div>
-
-        <div class="learning-subjects-layout">
-          <div class="learning-subjects-grid">
-            <div class="subject-card-clay maths-tile" data-action="go-maths" title="Open Maths">
-              <div class="subject-tile-icon-box">
-                <img src="assets/subjects/maths.png" alt="Maths" class="subject-tile-3d-img">
+            <div class="qz-dash-body">
+              <img src="assets/characters/fox_waving.png" alt="Waving fox" class="qz-fox qz-fox-dash">
+              <div class="qz-mode-grid hub-grid-3">
+                <button class="qz-mode-card" data-learn-subject="maths">
+                  <img src="assets/subjects/maths.png" alt="" class="qz-mode-icon">
+                  <span class="qz-mode-title">Maths</span>
+                  <span class="qz-mode-desc">Numbers &amp; operations</span>
+                </button>
+                <button class="qz-mode-card" data-learn-subject="english">
+                  <img src="assets/subjects/english.png" alt="" class="qz-mode-icon">
+                  <span class="qz-mode-title">English</span>
+                  <span class="qz-mode-desc">Reading &amp; grammar</span>
+                </button>
+                <button class="qz-mode-card" data-learn-subject="evs">
+                  <img src="assets/subjects/evs.png" alt="" class="qz-mode-icon">
+                  <span class="qz-mode-title">EVS</span>
+                  <span class="qz-mode-desc">Our environment</span>
+                </button>
+                <button class="qz-mode-card" data-learn-subject="science">
+                  <img src="assets/subjects/science.png" alt="" class="qz-mode-icon">
+                  <span class="qz-mode-title">Science</span>
+                  <span class="qz-mode-desc">Explore &amp; discover</span>
+                </button>
+                <button class="qz-mode-card" data-learn-subject="tamil">
+                  <img src="assets/subjects/tamil.png" alt="" class="qz-mode-icon">
+                  <span class="qz-mode-title">தமிழ்</span>
+                  <span class="qz-mode-desc">தமிழ் கற்போம்</span>
+                </button>
+                <button class="qz-mode-card" data-learn-subject="art">
+                  <img src="assets/subjects/art_and_craft.png" alt="" class="qz-mode-icon">
+                  <span class="qz-mode-title">Art &amp; Craft</span>
+                  <span class="qz-mode-desc">Draw &amp; create</span>
+                </button>
               </div>
-              <span class="subject-tile-name">Maths</span>
             </div>
-
-            <div class="subject-card-clay english-tile" data-action="go-english" title="Open English">
-              <div class="subject-tile-icon-box">
-                <img src="assets/subjects/english.png" alt="English" class="subject-tile-3d-img">
-              </div>
-              <span class="subject-tile-name">English</span>
-            </div>
-
-            <div class="subject-card-clay evs-tile" data-action="go-evs" title="Open EVS">
-              <div class="subject-tile-icon-box">
-                <img src="assets/subjects/evs.png" alt="EVS" class="subject-tile-3d-img">
-              </div>
-              <span class="subject-tile-name">EVS</span>
-            </div>
-
-            <div class="subject-card-clay science-tile" data-action="go-science" title="Open Science">
-              <div class="subject-tile-icon-box">
-                <img src="assets/subjects/science.png" alt="Science" class="subject-tile-3d-img">
-              </div>
-              <span class="subject-tile-name">Science</span>
-            </div>
-
-            <div class="subject-card-clay tamil-tile" data-action="go-tamil" title="Open Tamil">
-              <div class="subject-tile-icon-box">
-                <img src="assets/subjects/tamil.png" alt="Tamil" class="subject-tile-3d-img">
-              </div>
-              <span class="subject-tile-name">தமிழ்</span>
-            </div>
-
-            <div class="subject-card-clay art-tile" data-action="go-art" title="Open Art & Craft">
-              <div class="subject-tile-icon-box">
-                <img src="assets/subjects/art_and_craft.png" alt="Art & Craft" class="subject-tile-3d-img">
-              </div>
-              <span class="subject-tile-name">Art & Craft</span>
-            </div>
-          </div>
-
-          <div class="learning-mascot-anchor">
-            <img src="assets/characters/fox_waving.png" alt="Mascot" class="learning-mascot-img">
           </div>
         </div>
       </section>
@@ -562,10 +546,6 @@
           </div>
         </div>
 
-        <!-- Fox Mascot in Bottom-Left Reading Book -->
-        <div class="syllabus-fox-mascot-container">
-          <img src="assets/characters/fox_reading.png" alt="Fox Reading" class="syllabus-fox-character">
-        </div>
       </section>
 
       <!-- ====================================================================
@@ -753,7 +733,7 @@
 
               <!-- User's Exact Teacher Fox with Glasses & Pointer Stick -->
               <div class="theory-fox-teacher-wrap">
-                <img src="assets/characters/fox_teacher_glasses.png" alt="Teacher Fox" class="fox-teacher-img">
+                <img src="assets/characters/fox_teacher_pointer.png" alt="Teacher Fox" class="fox-teacher-img">
               </div>
             </div>
 
@@ -815,7 +795,7 @@
 
                 <!-- Teacher Fox on Right -->
                 <div class="video-teacher-fox">
-                  <img src="assets/characters/fox_teacher_glasses.png" alt="Teacher Fox" class="video-fox-img">
+                  <img src="assets/characters/fox_teacher_pointer.png" alt="Teacher Fox" class="video-fox-img">
                 </div>
               </div>
 
@@ -880,7 +860,7 @@
 
               <div class="game-interactive-row">
                 <div class="game-fox-thinking">
-                  <img src="assets/characters/fox_thinking.png" alt="Thinking Fox" class="game-fox-img">
+                  <img src="assets/characters/fox_teacher_pointer.png" alt="Teacher Fox" class="game-fox-img">
                 </div>
 
                 <div class="game-options-trio">
@@ -896,6 +876,8 @@
                   </button>
                 </div>
               </div>
+
+              <p class="game-feedback-msg" id="gameFeedbackMsg" aria-live="polite">Tap the right answer!</p>
             </div>
 
             <div class="game-practice-footer" id="gameFooterActions">
@@ -975,474 +957,247 @@
       <section class="app-view" id="view-quiz">
 
         <!-- SCREEN 1: QUIZZES DASHBOARD -->
-        <div class="quiz-screen-panel active-quiz-screen" id="quizScreen1" data-quiz-screen="1">
-          <div class="quiz-dashboard-container-card">
-            <div class="quiz-dashboard-wood-banner">
-              <img src="assets/illustrations/quiz_wooden_sign.png" alt="Quizzes" class="quiz-wood-title-img">
-              <p class="quiz-wood-tagline">Practice, Learn and Test Your Knowledge!</p>
+        <div class="qz-screen is-active" data-qz-screen="1">
+          <div class="qz-card qz-dashboard">
+            <div class="qz-dash-head">
+              <img src="assets/signs/quiz_sign.png" alt="Quizzes" class="qz-wood-sign">
+              <p class="qz-tagline">Practice, Learn and Test Your Knowledge!</p>
             </div>
-
-            <div class="quiz-dashboard-body">
-              <div class="quiz-mascot-col">
-                <img src="assets/characters/fox_pencil_mascot.png" alt="Fox with Pencil" class="quiz-mascot-pencil-img">
-              </div>
-
-              <div class="quiz-modes-grid">
-                <!-- Practice Quiz Card -->
-                <div class="quiz-mode-card" data-quiz-nav="2">
-                  <img src="assets/icons/quiz_mode_practice.png" alt="Practice Quiz" class="quiz-mode-icon-3d">
-                  <h3 class="quiz-mode-title">Practice Quiz</h3>
-                  <p class="quiz-mode-desc">Learn at your own pace</p>
-                </div>
-
-                <!-- Chapter Quiz Card -->
-                <div class="quiz-mode-card" data-quiz-nav="2">
-                  <img src="assets/icons/quiz_mode_chapter.png" alt="Chapter Quiz" class="quiz-mode-icon-3d">
-                  <h3 class="quiz-mode-title">Chapter Quiz</h3>
-                  <p class="quiz-mode-desc">Test a topic you learned</p>
-                </div>
-
-                <!-- Weekly Challenge Card -->
-                <div class="quiz-mode-card" data-quiz-nav="4">
-                  <img src="assets/icons/quiz_mode_weekly.png" alt="Weekly Challenge" class="quiz-mode-icon-3d">
-                  <h3 class="quiz-mode-title">Weekly Challenge</h3>
-                  <p class="quiz-mode-desc">A new challenge every week</p>
-                </div>
-
-                <!-- My Results Card -->
-                <div class="quiz-mode-card" data-quiz-nav="9">
-                  <img src="assets/icons/quiz_mode_results.png" alt="My Results" class="quiz-mode-icon-3d">
-                  <h3 class="quiz-mode-title">My Results</h3>
-                  <p class="quiz-mode-desc">View your past scores</p>
-                </div>
+            <div class="qz-dash-body">
+              <img src="assets/characters/fox_pencil_mascot.png" alt="Fox with pencil" class="qz-fox qz-fox-dash">
+              <div class="qz-mode-grid">
+                <button class="qz-mode-card" data-qz-action="mode" data-mode="practice">
+                  <img src="assets/icons/quiz_mode_practice.png" alt="" class="qz-mode-icon">
+                  <span class="qz-mode-title">Practice Quiz</span>
+                  <span class="qz-mode-desc">Learn at your own pace</span>
+                </button>
+                <button class="qz-mode-card" data-qz-action="mode" data-mode="chapter">
+                  <img src="assets/icons/quiz_mode_chapter.png" alt="" class="qz-mode-icon">
+                  <span class="qz-mode-title">Chapter Quiz</span>
+                  <span class="qz-mode-desc">Test a topic you learned</span>
+                </button>
+                <button class="qz-mode-card" data-qz-action="weekly">
+                  <img src="assets/icons/quiz_mode_weekly.png" alt="" class="qz-mode-icon">
+                  <span class="qz-mode-title">Weekly Challenge</span>
+                  <span class="qz-mode-desc">A new challenge every week</span>
+                </button>
+                <button class="qz-mode-card" data-qz-action="results">
+                  <img src="assets/icons/quiz_mode_results.png" alt="" class="qz-mode-icon">
+                  <span class="qz-mode-title">My Results</span>
+                  <span class="qz-mode-desc">View your past scores</span>
+                </button>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- SCREEN 2: CHOOSE SUBJECT & CHAPTER -->
-        <div class="quiz-screen-panel" id="quizScreen2" data-quiz-screen="2">
-          <div class="quiz-breadcrumbs-bar">
-            <span class="quiz-bc-link" data-quiz-nav="1">Quizzes</span>
-            <span class="bc-sep">></span>
-            <span class="quiz-bc-curr">Chapter Quiz</span>
+        <!-- SCREEN 2: CHOOSE SUBJECT -->
+        <div class="qz-screen" data-qz-screen="2">
+          <div class="qz-crumbs">
+            <img src="assets/icons/stat_star_3d.png" alt="" class="qz-crumb-icon">
+            <button class="qz-crumb-link" data-qz-go="1">Quizzes</button>
+            <span class="qz-crumb-sep">›</span>
+            <span class="qz-crumb-current" id="qzModeCrumb">Chapter Quiz</span>
           </div>
-
-          <div class="quiz-choose-subject-card">
-            <h2 class="quiz-section-title">Choose a Subject</h2>
-
-            <div class="quiz-subjects-grid">
-              <!-- Maths -->
-              <div class="quiz-subject-card clay-purple" data-quiz-nav="3">
-                <div class="quiz-subj-icon-box">
-                  <img src="assets/icons/quiz_subject_maths.png" alt="Maths" class="quiz-subject-icon-3d">
-                </div>
-                <span class="quiz-subj-name">Maths</span>
-              </div>
-
-              <!-- English -->
-              <div class="quiz-subject-card clay-orange" data-quiz-nav="3">
-                <div class="quiz-subj-icon-box">
-                  <img src="assets/icons/quiz_subject_english.png" alt="English" class="quiz-subject-icon-3d">
-                </div>
-                <span class="quiz-subj-name">English</span>
-              </div>
-
-              <!-- EVS -->
-              <div class="quiz-subject-card clay-green" data-quiz-nav="3">
-                <div class="quiz-subj-icon-box">
-                  <img src="assets/icons/quiz_subject_evs.png" alt="EVS" class="quiz-subject-icon-3d">
-                </div>
-                <span class="quiz-subj-name">EVS</span>
-              </div>
-
-              <!-- Science -->
-              <div class="quiz-subject-card clay-cyan" data-quiz-nav="3">
-                <div class="quiz-subj-icon-box">
-                  <img src="assets/icons/quiz_subject_science.png" alt="Science" class="quiz-subject-icon-3d">
-                </div>
-                <span class="quiz-subj-name">Science</span>
-              </div>
-
-              <!-- Tamil -->
-              <div class="quiz-subject-card clay-pink" data-quiz-nav="3">
-                <div class="quiz-subj-icon-box">
-                  <img src="assets/icons/quiz_subject_tamil.png" alt="Tamil" class="quiz-subject-icon-3d">
-                </div>
-                <span class="quiz-subj-name">தமிழ்</span>
-              </div>
-
-              <!-- Art & Craft -->
-              <div class="quiz-subject-card clay-yellow" data-quiz-nav="3">
-                <div class="quiz-subj-icon-box">
-                  <img src="assets/icons/quiz_subject_art.png" alt="Art & Craft" class="quiz-subject-icon-3d">
-                </div>
-                <span class="quiz-subj-name">Art & Craft</span>
-              </div>
+          <div class="qz-card">
+            <h2 class="qz-heading">Choose a Subject</h2>
+            <div class="qz-subject-grid">
+              <button class="qz-subject-tile tile-purple" data-qz-action="subject" data-subject="maths">
+                <img src="assets/icons/quiz_subject_maths.png" alt=""><span>Maths</span>
+              </button>
+              <button class="qz-subject-tile tile-orange" data-qz-action="subject" data-subject="english">
+                <img src="assets/icons/quiz_subject_english.png" alt=""><span>English</span>
+              </button>
+              <button class="qz-subject-tile tile-green" data-qz-action="subject" data-subject="evs">
+                <img src="assets/icons/quiz_subject_evs.png" alt=""><span>EVS</span>
+              </button>
+              <button class="qz-subject-tile tile-blue" data-qz-action="subject" data-subject="science">
+                <img src="assets/icons/quiz_subject_science.png" alt=""><span>Science</span>
+              </button>
+              <button class="qz-subject-tile tile-yellow" data-qz-action="subject" data-subject="tamil">
+                <img src="assets/icons/quiz_subject_tamil.png" alt=""><span>தமிழ்</span>
+              </button>
+              <button class="qz-subject-tile tile-pink" data-qz-action="subject" data-subject="art">
+                <img src="assets/icons/quiz_subject_art.png" alt=""><span>Art &amp; Craft</span>
+              </button>
             </div>
-
-            <!-- Bottom Left Fox Mascot -->
-            <img src="assets/characters/fox_reading.png" alt="Fox Reading" class="quiz-fox-reading-corner">
           </div>
         </div>
 
         <!-- SCREEN 3: SELECT CHAPTER -->
-        <div class="quiz-screen-panel" id="quizScreen3" data-quiz-screen="3">
-          <div class="quiz-breadcrumbs-bar">
-            <span class="quiz-bc-link" data-quiz-nav="1">Quizzes</span>
-            <span class="bc-sep">></span>
-            <span class="quiz-bc-curr">Maths</span>
+        <div class="qz-screen" data-qz-screen="3">
+          <div class="qz-crumbs">
+            <img src="assets/icons/stat_star_3d.png" alt="" class="qz-crumb-icon">
+            <button class="qz-crumb-link" data-qz-go="1">Quizzes</button>
+            <span class="qz-crumb-sep">›</span>
+            <button class="qz-crumb-link" data-qz-go="2">Maths</button>
           </div>
-
-          <!-- Syllabus Header Bar: Dropdown Pill & Progress Bar -->
-          <div class="syllabus-header-bar quiz-syllabus-header">
-            <div class="class-dropdown-pill">
-              <span>Maths - Class 3</span>
-              <span class="dropdown-arrow">▼</span>
-            </div>
-
-            <div class="chapter-overall-progress">
-              <span class="progress-lbl">Overall Progress:</span>
-              <span class="progress-pct">80%</span>
-              <div class="chapter-progress-track">
-                <div class="chapter-progress-fill" style="width: 80%;"></div>
+          <div class="qz-card qz-chapter-card">
+            <div class="qz-chapter-main">
+              <div class="qz-class-pill">
+                <img src="assets/icons/quiz_subject_maths.png" alt="">
+                <span>Maths – Class 3</span>
+              </div>
+              <div class="qz-chapter-list">
+                <button class="qz-chapter-row is-done" data-qz-action="chapter" data-quiz="numbers">
+                  <span class="qz-ch-status">✓</span>
+                  <span class="qz-ch-name">Chapter 1 – Numbers and Place Value</span>
+                  <span class="qz-ch-badge badge-done">Completed</span>
+                </button>
+                <button class="qz-chapter-row is-current" data-qz-action="chapter" data-quiz="addition">
+                  <span class="qz-ch-status">▶</span>
+                  <span class="qz-ch-name">Chapter 2 – Addition</span>
+                  <span class="qz-ch-badge badge-start">Start Quiz ▶</span>
+                </button>
+                <button class="qz-chapter-row is-locked" data-qz-action="locked" data-chapter="Chapter 3 – Subtraction">
+                  <span class="qz-ch-status"><img src="assets/icons/ach_lock.png" alt="Locked"></span>
+                  <span class="qz-ch-name">Chapter 3 – Subtraction</span>
+                </button>
+                <button class="qz-chapter-row is-locked" data-qz-action="locked" data-chapter="Chapter 4 – Multiplication">
+                  <span class="qz-ch-status"><img src="assets/icons/ach_lock.png" alt="Locked"></span>
+                  <span class="qz-ch-name">Chapter 4 – Multiplication</span>
+                </button>
+                <button class="qz-chapter-row is-locked" data-qz-action="locked" data-chapter="Chapter 5 – Division">
+                  <span class="qz-ch-status"><img src="assets/icons/ach_lock.png" alt="Locked"></span>
+                  <span class="qz-ch-name">Chapter 5 – Division</span>
+                </button>
               </div>
             </div>
-          </div>
-
-          <!-- Center Hanging Wooden Ladder Signboard (Matching Reference Image 5) -->
-          <div class="wooden-ladder-signboard-wrapper">
-            <!-- Left and Right Vertical Hanging Ropes -->
-            <div class="ladder-hanging-rope ladder-rope-left"></div>
-            <div class="ladder-hanging-rope ladder-rope-right"></div>
-
-            <div class="wooden-ladder-planks-stack">
-              <!-- Plank 1: Numbers and Place Value (Completed) -->
-              <div class="wooden-plank-row plank-completed" data-quiz-nav="4" title="Chapter 1: Numbers and Place Value (Completed)">
-                <div class="plank-left-group">
-                  <img src="assets/mylearning syllabus/play_btn_green.png" alt="Completed" class="plank-play-badge">
-                  <span class="plank-chapter-num">Chapter 1</span>
-                  <span class="plank-divider-bar">|</span>
-                  <span class="plank-chapter-name">Numbers and Place Value</span>
-                </div>
-                <div class="plank-right-group">
-                  <span class="plank-status-pill pill-completed">✓ Completed</span>
-                </div>
-              </div>
-
-              <!-- Plank 2: Addition (Start Quiz - Active) -->
-              <div class="wooden-plank-row plank-active" data-quiz-nav="4" title="Chapter 2: Addition (Click to Start Quiz)">
-                <div class="plank-left-group">
-                  <img src="assets/mylearning syllabus/play_btn_orange.png" alt="Active" class="plank-play-badge">
-                  <span class="plank-chapter-num">Chapter 2</span>
-                  <span class="plank-divider-bar">|</span>
-                  <span class="plank-chapter-name">Addition</span>
-                </div>
-                <div class="plank-right-group">
-                  <button class="plank-btn-continue" data-quiz-nav="4">
-                    Start Quiz ▶
-                  </button>
-                </div>
-              </div>
-
-              <!-- Plank 3: Subtraction (Locked) -->
-              <div class="wooden-plank-row plank-locked" title="Chapter 3: Subtraction (Locked)">
-                <div class="plank-left-group">
-                  <img src="assets/mylearning syllabus/play_btn_grey.png" alt="Locked" class="plank-play-badge">
-                  <span class="plank-chapter-num">Chapter 3</span>
-                  <span class="plank-divider-bar">|</span>
-                  <span class="plank-chapter-name">Subtraction</span>
-                </div>
-                <div class="plank-right-group">
-                  <span class="plank-status-pill pill-locked">
-                    <img src="assets/mylearning syllabus/padlock_gold.png" alt="Lock" class="plank-lock-ico">
-                    <span>Locked</span>
-                  </span>
-                </div>
-              </div>
-
-              <!-- Plank 4: Multiplication (Locked) -->
-              <div class="wooden-plank-row plank-locked" title="Chapter 4: Multiplication (Locked)">
-                <div class="plank-left-group">
-                  <img src="assets/mylearning syllabus/play_btn_grey.png" alt="Locked" class="plank-play-badge">
-                  <span class="plank-chapter-num">Chapter 4</span>
-                  <span class="plank-divider-bar">|</span>
-                  <span class="plank-chapter-name">Multiplication</span>
-                </div>
-                <div class="plank-right-group">
-                  <span class="plank-status-pill pill-locked">
-                    <img src="assets/mylearning syllabus/padlock_gold.png" alt="Lock" class="plank-lock-ico">
-                    <span>Locked</span>
-                  </span>
-                </div>
-              </div>
-
-              <!-- Plank 5: Division (Locked) -->
-              <div class="wooden-plank-row plank-locked" title="Chapter 5: Division (Locked)">
-                <div class="plank-left-group">
-                  <img src="assets/mylearning syllabus/play_btn_grey.png" alt="Locked" class="plank-play-badge">
-                  <span class="plank-chapter-num">Chapter 5</span>
-                  <span class="plank-divider-bar">|</span>
-                  <span class="plank-chapter-name">Division</span>
-                </div>
-                <div class="plank-right-group">
-                  <span class="plank-status-pill pill-locked">
-                    <img src="assets/mylearning syllabus/padlock_gold.png" alt="Lock" class="plank-lock-ico">
-                    <span>Locked</span>
-                  </span>
-                </div>
-              </div>
-            </div>
+            <img src="assets/characters/fox_winking_thumbs_up.png" alt="Fox" class="qz-fox qz-fox-chapter">
           </div>
         </div>
 
         <!-- SCREEN 4: QUIZ INSTRUCTIONS -->
-        <div class="quiz-screen-panel" id="quizScreen4" data-quiz-screen="4">
-          <div class="quiz-breadcrumbs-bar">
-            <span class="quiz-bc-link" data-quiz-nav="3">Maths</span>
-            <span class="bc-sep">></span>
-            <span class="quiz-bc-curr">Chapter 2 – Addition</span>
+        <div class="qz-screen" data-qz-screen="4">
+          <div class="qz-crumbs">
+            <img src="assets/icons/stat_star_3d.png" alt="" class="qz-crumb-icon">
+            <button class="qz-crumb-link" data-qz-go="3" id="qzInstrCrumbParent">Maths</button>
+            <span class="qz-crumb-sep">›</span>
+            <span class="qz-crumb-current" id="qzInstrCrumb">Chapter 2 – Addition</span>
           </div>
-
-          <div class="quiz-instructions-stage-card">
-            <div class="quiz-instructions-content">
-              <div class="inst-top-header">
-                <img src="assets/icons/quiz_clipboard_3d.png" alt="Quiz Clipboard" class="inst-clipboard-icon">
-                <h2 class="inst-main-title">Chapter Quiz – Addition</h2>
+          <div class="qz-card qz-instructions">
+            <img src="assets/characters/fox_thumbs_up.png" alt="Fox giving thumbs up" class="qz-fox qz-fox-instr">
+            <div class="qz-instr-main">
+              <div class="qz-instr-head">
+                <img src="assets/icons/quiz_clipboard_3d.png" alt="" class="qz-clipboard">
+                <h2 class="qz-heading" id="qzInstrTitle">Chapter Quiz – Addition</h2>
               </div>
-
-              <div class="inst-details-list">
-                <div class="inst-detail-item">
-                  <span class="inst-item-icon">📋</span>
-                  <span class="inst-item-label">Total Questions :</span>
-                  <span class="inst-item-val">10</span>
-                </div>
-                <div class="inst-detail-item">
-                  <span class="inst-item-icon">⭐</span>
-                  <span class="inst-item-label">Total Marks :</span>
-                  <span class="inst-item-val">10</span>
-                </div>
-                <div class="inst-detail-item">
-                  <span class="inst-item-icon">⏰</span>
-                  <span class="inst-item-label">Time Limit :</span>
-                  <span class="inst-item-val">10 Minutes</span>
-                </div>
-                <div class="inst-detail-item">
-                  <span class="inst-item-icon">☑️</span>
-                  <span class="inst-item-label">Question Type :</span>
-                  <span class="inst-item-val">Multiple Choice</span>
-                </div>
-              </div>
-
-              <button class="btn-start-quiz-green-giant" data-quiz-nav="5">Start Quiz ▶</button>
-            </div>
-
-            <!-- Bottom Left Thumbs Up Fox Mascot -->
-            <img src="assets/characters/fox_thumbs_up.png" alt="Fox Thumbs Up" class="quiz-fox-thumbs-corner">
-          </div>
-        </div>
-
-        <!-- SCREEN 5: QUIZ – ANSWER A QUESTION -->
-        <div class="quiz-screen-panel" id="quizScreen5" data-quiz-screen="5">
-          <div class="quiz-hud-top-bar">
-            <div class="hud-subject-pill">Maths – Addition</div>
-            <div class="hud-counter-pill">Q 3 of 10</div>
-            <div class="hud-timer-pill">
-              <span class="timer-icon">⏱</span>
-              <span class="timer-digits" id="quizLiveTimer">08:24</span>
-            </div>
-          </div>
-
-          <div class="quiz-question-stage-card">
-            <h2 class="quiz-q-title">What is 4 + 3 ?</h2>
-
-            <div class="quiz-answers-row">
-              <button class="quiz-answer-card" data-answer-val="5">5</button>
-              <button class="quiz-answer-card" data-answer-val="6">6</button>
-              <button class="quiz-answer-card correct-target selected-answer" data-answer-val="7">
-                <span>7</span>
-                <span class="ans-check-badge">✓</span>
-              </button>
-              <button class="quiz-answer-card" data-answer-val="8">8</button>
-            </div>
-
-            <div class="quiz-nav-bottom-bar">
-              <button class="btn-quiz-back" data-quiz-nav="4">&lt; Previous</button>
-              <button class="btn-quiz-forward" id="btnQuizProceed" data-quiz-nav="6">Next &gt;</button>
+              <ul class="qz-instr-list">
+                <li><img src="assets/icons/quiz_clipboard_3d.png" alt="" class="qz-li-icon"><span class="qz-li-label">Total Questions :</span><strong id="qzInstrCount">10</strong></li>
+                <li><img src="assets/icons/ach_star.png" alt="" class="qz-li-icon"><span class="qz-li-label">Total Marks :</span><strong id="qzInstrMarks">10</strong></li>
+                <li><img src="assets/icons/ach_clock.png" alt="" class="qz-li-icon"><span class="qz-li-label">Time Limit :</span><strong>10 Minutes</strong></li>
+                <li><img src="assets/icons/ach_green_check.png" alt="" class="qz-li-icon"><span class="qz-li-label">Question Type :</span><strong>Multiple Choice</strong></li>
+              </ul>
+              <button class="qz-btn qz-btn-green qz-btn-big" data-qz-action="start">Start Quiz ▶</button>
             </div>
           </div>
         </div>
 
-        <!-- SCREEN 6: CORRECT ANSWER – INSTANT FEEDBACK -->
-        <div class="quiz-screen-panel" id="quizScreen6" data-quiz-screen="6">
-          <div class="quiz-feedback-stage-card feedback-correct-bg">
-            <div class="feedback-celebration-particles">✨ 🌟 🎊 🌟 ✨</div>
-
-            <div class="feedback-layout-body">
-              <img src="assets/characters/fox_celebrating.png" alt="Celebrating Fox" class="feedback-fox-img">
-
-              <div class="feedback-content-col">
-                <div class="feedback-badge-giant green-banner">
-                  <span class="badge-icon-circ">✓</span>
-                  <span>Correct!</span>
-                </div>
-
-                <h2 class="feedback-applause-title">Great Job!</h2>
-                <h3 class="feedback-equation-text">4 + 3 = 7</h3>
-
-                <div class="feedback-reward-pill">
-                  <span class="star-icon">⭐</span>
-                  <span class="reward-points">+1 Star</span>
-                </div>
-
-                <button class="btn-feedback-continue-green" data-quiz-nav="8">Next Question &gt;</button>
-              </div>
+        <!-- SCREEN 5: ANSWER A QUESTION -->
+        <div class="qz-screen" data-qz-screen="5">
+          <div class="qz-hud">
+            <span class="qz-hud-subject"><img src="assets/icons/stat_star_3d.png" alt="" class="qz-hud-star"><span id="qzHudSubject">Maths – Addition</span></span>
+            <span class="qz-hud-counter" id="qzHudCounter">Q 1 of 10</span>
+            <span class="qz-hud-timer" id="qzHudTimer">⏱ <b id="qzTimerText">10:00</b></span>
+          </div>
+          <div class="qz-card qz-question-card">
+            <div class="qz-progress-dots" id="qzDots"></div>
+            <h2 class="qz-question" id="qzQuestionText">What is 4 + 3 ?</h2>
+            <div class="qz-options" id="qzOptions"></div>
+            <p class="qz-review-note" id="qzReviewNote" hidden></p>
+            <div class="qz-nav-row">
+              <button class="qz-btn qz-btn-white" data-qz-action="prev">‹ Previous</button>
+              <button class="qz-btn qz-btn-green" id="qzNextBtn" data-qz-action="next" disabled>Next ›</button>
             </div>
           </div>
         </div>
 
-        <!-- SCREEN 7: INCORRECT ANSWER – WITH EXPLANATION -->
-        <div class="quiz-screen-panel" id="quizScreen7" data-quiz-screen="7">
-          <div class="quiz-feedback-stage-card feedback-incorrect-bg">
-            <div class="feedback-layout-body">
-              <img src="assets/characters/fox_puzzled.png" alt="Puzzled Fox" class="feedback-fox-puzzled-img">
-
-              <div class="feedback-content-col">
-                <div class="feedback-badge-giant red-banner">
-                  <span class="badge-icon-circ">✕</span>
-                  <span>Oops! Not Quite.</span>
-                </div>
-
-                <h3 class="feedback-correct-answer-hint">The correct answer is 7</h3>
-
-                <div class="feedback-explanation-clay-card">
-                  <div class="explain-card-header">
-                    <span class="bulb-icon">💡</span>
-                    <span class="explain-title">Explanation:</span>
-                  </div>
-                  <p class="explain-body-text">
-                    4 + 3 means we add 4 and 3.<br>
-                    So, <strong>4 + 3 = 7</strong>
-                  </p>
-                </div>
-
-                <button class="btn-feedback-continue-green" data-quiz-nav="8">Next Question &gt;</button>
-              </div>
+        <!-- SCREEN 6: CORRECT ANSWER -->
+        <div class="qz-screen" data-qz-screen="6">
+          <div class="qz-card qz-feedback qz-feedback-correct">
+            <div class="qz-star-field" aria-hidden="true">
+              <img src="assets/icons/stat_star_3d.png" alt="" class="qz-twinkle tw1">
+              <img src="assets/icons/stat_star_3d.png" alt="" class="qz-twinkle tw2">
+              <img src="assets/icons/stat_star_3d.png" alt="" class="qz-twinkle tw3">
+              <img src="assets/icons/stat_star_3d.png" alt="" class="qz-twinkle tw4">
+              <img src="assets/icons/stat_star_3d.png" alt="" class="qz-twinkle tw5">
+              <img src="assets/icons/stat_star_3d.png" alt="" class="qz-twinkle tw6">
+              <img src="assets/icons/stat_star_3d.png" alt="" class="qz-twinkle tw7">
+              <img src="assets/icons/stat_star_3d.png" alt="" class="qz-twinkle tw8">
+            </div>
+            <img src="assets/characters/fox_celebrating.png" alt="Celebrating fox" class="qz-fox qz-fox-feedback">
+            <div class="qz-feedback-main">
+              <img src="assets/quiz/banner_correct.png" alt="Correct!" class="qz-banner-img">
+              <h3 class="qz-great">Great Job!</h3>
+              <p class="qz-equation" id="qzCorrectEquation">4 + 3 = 7</p>
+              <div class="qz-star-pill"><img src="assets/icons/stat_star_3d.png" alt="" class="qz-pill-star">+1 Star</div>
+              <button class="qz-btn qz-btn-green qz-btn-big" data-qz-action="continue"><span class="qz-continue-label">Next Question</span> ›</button>
             </div>
           </div>
         </div>
 
-        <!-- SCREEN 8: QUIZ COMPLETED – RESULT -->
-        <div class="quiz-screen-panel" id="quizScreen8" data-quiz-screen="8">
-          <div class="quiz-result-stage-card">
-            <!-- Golden Trophy Header -->
-            <div class="result-trophy-banner-wrap">
-              <img src="assets/illustrations/trophy_quiz_completed.png" alt="Quiz Completed" class="trophy-completed-img">
-            </div>
-
-            <div class="result-body-layout">
-              <!-- Left Score Column -->
-              <div class="result-score-col">
-                <img src="assets/characters/fox_result.png" alt="Fox Result" class="fox-result-cheer-img">
-                <div class="result-score-box">
-                  <span class="score-box-sub">Your Score</span>
-                  <h1 class="score-box-big">8 / 10</h1>
-                  <div class="score-stars-row">
-                    <span class="score-star">⭐</span>
-                    <span class="score-star">⭐</span>
-                    <span class="score-star">⭐</span>
-                  </div>
-                </div>
+        <!-- SCREEN 7: INCORRECT ANSWER -->
+        <div class="qz-screen" data-qz-screen="7">
+          <div class="qz-card qz-feedback qz-feedback-wrong">
+            <img src="assets/characters/fox_teacher_pointer.png" alt="Teacher fox" class="qz-fox qz-fox-feedback">
+            <div class="qz-feedback-main">
+              <img src="assets/quiz/banner_oops.png" alt="Oops! Not Quite." class="qz-banner-img">
+              <p class="qz-correct-answer">The correct answer is <strong id="qzCorrectAnswer">7</strong></p>
+              <div class="qz-explain">
+                <div class="qz-explain-title">💡 Explanation:</div>
+                <p id="qzExplainText">4 + 3 means we add 4 and 3. So, 4 + 3 = 7</p>
               </div>
-
-              <!-- Right Breakdown Column -->
-              <div class="result-stats-col">
-                <div class="result-stat-item item-green">
-                  <div class="stat-left">
-                    <span class="stat-badge green-badge">✓</span>
-                    <span class="stat-name">Correct Answers</span>
-                  </div>
-                  <span class="stat-number">8</span>
-                </div>
-
-                <div class="result-stat-item item-red">
-                  <div class="stat-left">
-                    <span class="stat-badge red-badge">✕</span>
-                    <span class="stat-name">Wrong Answers</span>
-                  </div>
-                  <span class="stat-number">2</span>
-                </div>
-
-                <div class="result-stat-item item-blue">
-                  <div class="stat-left">
-                    <span class="stat-badge blue-badge">⏱</span>
-                    <span class="stat-name">Time Taken</span>
-                  </div>
-                  <span class="stat-number">07:36</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Bottom Action Buttons -->
-            <div class="result-actions-row">
-              <button class="btn-result-action btn-review" data-quiz-nav="7">Review Answers</button>
-              <button class="btn-result-action btn-retry" data-quiz-nav="5">Try Again</button>
-              <button class="btn-result-action btn-back-quizzes" data-quiz-nav="1">Back to Quizzes</button>
+              <button class="qz-btn qz-btn-green qz-btn-big" data-qz-action="continue"><span class="qz-continue-label">Next Question</span> ›</button>
             </div>
           </div>
         </div>
 
-        <!-- SCREEN 9: MY RESULTS – QUIZ HISTORY -->
-        <div class="quiz-screen-panel" id="quizScreen9" data-quiz-screen="9">
-          <div class="quiz-breadcrumbs-bar">
-            <span class="quiz-bc-link" data-quiz-nav="1">Quizzes</span>
-            <span class="bc-sep">></span>
-            <span class="quiz-bc-curr">My Results</span>
-          </div>
-
-          <div class="quiz-results-history-stage-card">
-            <!-- Wooden Sign Header -->
-            <div class="results-wood-title-wrap">
-              <img src="assets/illustrations/results_wooden_sign.png" alt="My Quiz Results" class="results-wood-title-img">
+        <!-- SCREEN 8: QUIZ COMPLETED -->
+        <div class="qz-screen" data-qz-screen="8">
+          <div class="qz-card qz-result">
+            <div class="qz-ribbon-wrap">
+              <img src="assets/icons/ach_trophy.png" alt="" class="qz-ribbon-trophy">
+              <img src="assets/quiz/ribbon_quiz_completed.png" alt="Quiz Completed!" class="qz-ribbon-img">
             </div>
+            <p class="qz-result-sub" id="qzResultTitle">Chapter Quiz – Addition</p>
+            <div class="qz-result-body">
+              <img src="assets/characters/fox_with_trophy.png" alt="Fox with trophy" class="qz-fox qz-fox-result">
+              <div class="qz-score-box">
+                <span class="qz-score-label">Your Score</span>
+                <span class="qz-score-big" id="qzScoreText">8 / 10</span>
+                <div class="qz-score-stars" id="qzScoreStars"></div>
+                <span class="qz-score-msg" id="qzScoreMsg">Great work!</span>
+              </div>
+              <ul class="qz-stat-list">
+                <li class="stat-green"><span class="qz-stat-icon">✓</span><span>Correct Answers</span><strong id="qzStatCorrect">8</strong></li>
+                <li class="stat-red"><span class="qz-stat-icon">✕</span><span>Wrong Answers</span><strong id="qzStatWrong">2</strong></li>
+                <li class="stat-blue"><span class="qz-stat-icon">⏱</span><span>Time Taken</span><strong id="qzStatTime">07:36</strong></li>
+              </ul>
+            </div>
+            <div class="qz-result-actions">
+              <button class="qz-btn qz-btn-white" id="qzReviewBtn" data-qz-action="review">Review Answers</button>
+              <button class="qz-btn qz-btn-blue" data-qz-action="retry">Try Again</button>
+              <button class="qz-btn qz-btn-green" data-qz-go="1">Back to Quizzes</button>
+            </div>
+          </div>
+        </div>
 
-            <!-- History Table -->
-            <div class="results-table-card">
-              <table class="quiz-history-table">
+        <!-- SCREEN 9: MY RESULTS -->
+        <div class="qz-screen" data-qz-screen="9">
+          <div class="qz-crumbs">
+            <img src="assets/icons/stat_star_3d.png" alt="" class="qz-crumb-icon">
+            <button class="qz-crumb-link" data-qz-go="1">Quizzes</button>
+            <span class="qz-crumb-sep">›</span>
+            <span class="qz-crumb-current">My Results</span>
+          </div>
+          <div class="qz-card">
+            <img src="assets/illustrations/results_wooden_sign.png" alt="My Quiz Results" class="qz-results-sign">
+            <div class="qz-table-wrap">
+              <table class="qz-table">
                 <thead>
-                  <tr>
-                    <th>Quiz</th>
-                    <th>Score</th>
-                    <th>Date</th>
-                    <th>Action</th>
-                  </tr>
+                  <tr><th>Quiz</th><th>Score</th><th>Date</th><th>Action</th></tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <td class="quiz-name-cell">Addition – Chapter Quiz</td>
-                    <td><span class="score-pill-badge badge-green-score">8 / 10</span></td>
-                    <td class="date-cell">19 Nov 2026</td>
-                    <td><button class="btn-history-view" data-quiz-nav="8">View ▶</button></td>
-                  </tr>
-                  <tr>
-                    <td class="quiz-name-cell">Numbers – Chapter Quiz</td>
-                    <td><span class="score-pill-badge badge-green-score">10 / 10</span></td>
-                    <td class="date-cell">16 Nov 2026</td>
-                    <td><button class="btn-history-view" data-quiz-nav="8">View ▶</button></td>
-                  </tr>
-                  <tr>
-                    <td class="quiz-name-cell">Weekly Challenge</td>
-                    <td><span class="score-pill-badge badge-orange-score">7 / 10</span></td>
-                    <td class="date-cell">14 Nov 2026</td>
-                    <td><button class="btn-history-view" data-quiz-nav="8">View ▶</button></td>
-                  </tr>
-                  <tr>
-                    <td class="quiz-name-cell">Subtraction – Practice</td>
-                    <td><span class="score-pill-badge badge-green-score">9 / 10</span></td>
-                    <td class="date-cell">12 Nov 2026</td>
-                    <td><button class="btn-history-view" data-quiz-nav="8">View ▶</button></td>
-                  </tr>
-                </tbody>
+                <tbody id="qzHistoryBody"></tbody>
               </table>
             </div>
           </div>
@@ -1456,31 +1211,37 @@
 
         <!-- SCREEN 1: ASSIGNMENTS DASHBOARD -->
         <div class="flow-screen-panel active-screen" id="asgScreen1" data-asg-screen="1">
-          <div class="view-dashboard-card">
-            <div class="view-wood-header">
-              <img src="assets/illustrations/assignments_wooden_sign.png" alt="Assignments" class="wood-sign-img">
-              <p class="wood-header-tagline">Complete Tasks, Practice More, and Show Your Learning!</p>
+          <div class="qz-card qz-dashboard hub-card">
+            <div class="qz-dash-head">
+              <img src="assets/signs/assignments_sign.png" alt="Assignments" class="qz-wood-sign">
+              <p class="qz-tagline">Complete Tasks, Practice More, and Show Your Learning!</p>
             </div>
-            <div class="view-dashboard-body">
-              <div class="view-mascot-col">
-                <img src="assets/characters/fox_pencil_mascot.png" alt="Fox with Pencil" class="mascot-img-pencil">
-              </div>
-              <div class="view-cards-grid-3">
-                <div class="clay-stat-card card-orange-glow" data-asg-nav="3">
-                  <div class="card-badge-count count-red">3</div>
-                  <div class="card-icon-wrap"><img src="assets/icons/asg_mode_new.png" alt="New Assignments" class="asg-mode-3d-img"></div>
-                  <h3 class="card-title-text">New Assignments</h3>
-                </div>
-                <div class="clay-stat-card card-yellow-glow" data-asg-nav="5">
-                  <div class="card-badge-count count-orange">1</div>
-                  <div class="card-icon-wrap"><img src="assets/icons/asg_mode_inprogress.png" alt="In Progress" class="asg-mode-3d-img"></div>
-                  <h3 class="card-title-text">In Progress</h3>
-                </div>
-                <div class="clay-stat-card card-green-glow" data-asg-nav="9">
-                  <div class="card-badge-count count-green">5</div>
-                  <div class="card-icon-wrap"><img src="assets/icons/asg_mode_completed.png" alt="Completed" class="asg-mode-3d-img"></div>
-                  <h3 class="card-title-text">Completed</h3>
-                </div>
+            <div class="qz-dash-body">
+              <img src="assets/characters/fox_pencil_mascot.png" alt="Fox with pencil" class="qz-fox qz-fox-dash">
+              <div class="qz-mode-grid">
+                <button class="qz-mode-card" data-asg-nav="3">
+                  <span class="hub-count count-red">3</span>
+                  <img src="assets/icons/asg_mode_new.png" alt="" class="qz-mode-icon">
+                  <span class="qz-mode-title">New Assignments</span>
+                  <span class="qz-mode-desc">3 tasks waiting for you</span>
+                </button>
+                <button class="qz-mode-card" data-asg-nav="5">
+                  <span class="hub-count count-orange">1</span>
+                  <img src="assets/icons/asg_mode_inprogress.png" alt="" class="qz-mode-icon">
+                  <span class="qz-mode-title">In Progress</span>
+                  <span class="qz-mode-desc">Continue where you left off</span>
+                </button>
+                <button class="qz-mode-card" data-asg-nav="9">
+                  <span class="hub-count count-green">5</span>
+                  <img src="assets/icons/asg_mode_completed.png" alt="" class="qz-mode-icon">
+                  <span class="qz-mode-title">Completed</span>
+                  <span class="qz-mode-desc">See your finished work</span>
+                </button>
+                <button class="qz-mode-card" data-asg-nav="2">
+                  <img src="assets/icons/ach_clipboard_purple.png" alt="" class="qz-mode-icon">
+                  <span class="qz-mode-title">By Subject</span>
+                  <span class="qz-mode-desc">Browse assignments by subject</span>
+                </button>
               </div>
             </div>
           </div>
@@ -1501,7 +1262,6 @@
               <div class="quiz-subject-card clay-pink" data-asg-nav="3"><div class="quiz-subj-icon-box"><img src="assets/icons/quiz_subject_tamil.png" alt="Tamil" class="subj-img-3d"></div><span class="quiz-subj-name">தமிழ்</span></div>
               <div class="quiz-subject-card clay-yellow" data-asg-nav="3"><div class="quiz-subj-icon-box"><img src="assets/icons/quiz_subject_art.png" alt="Art & Craft" class="subj-img-3d"></div><span class="quiz-subj-name">Art & Craft</span></div>
             </div>
-            <img src="assets/characters/fox_reading.png" alt="Fox Reading" class="quiz-fox-reading-corner">
           </div>
         </div>
 
@@ -1678,7 +1438,6 @@
               <button class="btn-result-action btn-back-quizzes" data-asg-nav="8">View Graded Result ▶</button>
               <button class="btn-result-action btn-review" data-asg-nav="1">Back to Assignments</button>
             </div>
-            <img src="assets/characters/fox_reading.png" alt="Fox Reading" class="quiz-fox-reading-corner">
           </div>
         </div>
 
@@ -1739,32 +1498,34 @@
 
         <!-- SCREEN 1: DASHBOARD -->
         <div class="flow-screen-panel active-screen" id="liveScreen1" data-live-screen="1">
-          <div class="view-dashboard-card">
-            <div class="view-wood-header">
-              <img src="assets/illustrations/live_wooden_sign.png" alt="Live Classes" class="wood-sign-img">
-              <p class="wood-header-tagline">Join real-time classes with your teacher, ask doubts and learn together!</p>
+          <div class="qz-card qz-dashboard hub-card">
+            <div class="qz-dash-head">
+              <img src="assets/signs/live_sign.png" alt="Live Classes" class="qz-wood-sign">
+              <p class="qz-tagline">Join real-time classes with your teacher, ask doubts and learn together!</p>
             </div>
-            <div class="view-dashboard-body">
-              <div class="view-mascot-col">
-                <img src="assets/characters/fox_laptop.png" alt="Fox at Desk with Laptop" class="mascot-img-laptop">
-              </div>
-              <div class="quiz-modes-grid">
-                <div class="quiz-mode-card" data-live-nav="4">
-                  <div class="quiz-mode-icon-circle bg-purple-glow"><img src="assets/icons/live/live_mode_join.png" alt="Join Live Class" class="asg-card-icon-img"></div>
-                  <div class="quiz-mode-info"><h3 class="quiz-mode-title">Join Live Class</h3><p class="quiz-mode-desc">Enter active classroom</p></div>
-                </div>
-                <div class="quiz-mode-card" data-live-nav="2">
-                  <div class="quiz-mode-icon-circle bg-red-glow"><img src="assets/icons/live/live_mode_upcoming.png" alt="Upcoming Classes" class="asg-card-icon-img"></div>
-                  <div class="quiz-mode-info"><h3 class="quiz-mode-title">Upcoming Classes</h3><p class="quiz-mode-desc">View schedule & reminders</p></div>
-                </div>
-                <div class="quiz-mode-card" data-live-nav="9">
-                  <div class="quiz-mode-icon-circle bg-green-glow"><img src="assets/icons/live/live_mode_myclasses.png" alt="My Classes" class="asg-card-icon-img"></div>
-                  <div class="quiz-mode-info"><h3 class="quiz-mode-title">My Classes</h3><p class="quiz-mode-desc">Attended sessions history</p></div>
-                </div>
-                <div class="quiz-mode-card" data-live-nav="8">
-                  <div class="quiz-mode-icon-circle bg-purple-glow"><img src="assets/icons/live/live_mode_recordings.png" alt="Recordings" class="asg-card-icon-img"></div>
-                  <div class="quiz-mode-info"><h3 class="quiz-mode-title">Recordings</h3><p class="quiz-mode-desc">Replay past lessons</p></div>
-                </div>
+            <div class="qz-dash-body">
+              <img src="assets/characters/fox_laptop.png" alt="Fox with laptop" class="qz-fox qz-fox-dash">
+              <div class="qz-mode-grid">
+                <button class="qz-mode-card" data-live-nav="4">
+                  <img src="assets/icons/live/live_mode_join.png" alt="" class="qz-mode-icon">
+                  <span class="qz-mode-title">Join Live Class</span>
+                  <span class="qz-mode-desc">Enter active classroom</span>
+                </button>
+                <button class="qz-mode-card" data-live-nav="2">
+                  <img src="assets/icons/live/live_mode_upcoming.png" alt="" class="qz-mode-icon">
+                  <span class="qz-mode-title">Upcoming Classes</span>
+                  <span class="qz-mode-desc">View schedule &amp; reminders</span>
+                </button>
+                <button class="qz-mode-card" data-live-nav="9">
+                  <img src="assets/icons/live/live_mode_myclasses.png" alt="" class="qz-mode-icon">
+                  <span class="qz-mode-title">My Classes</span>
+                  <span class="qz-mode-desc">Attended sessions history</span>
+                </button>
+                <button class="qz-mode-card" data-live-nav="8">
+                  <img src="assets/icons/live/live_mode_recordings.png" alt="" class="qz-mode-icon">
+                  <span class="qz-mode-title">Recordings</span>
+                  <span class="qz-mode-desc">Replay past lessons</span>
+                </button>
               </div>
             </div>
           </div>
@@ -2025,32 +1786,34 @@
 
         <!-- SCREEN 1: PROGRESS DASHBOARD -->
         <div class="flow-screen-panel active-screen" id="progScreen1" data-prog-screen="1">
-          <div class="view-dashboard-card">
-            <div class="view-wood-header">
-              <img src="assets/illustrations/progress_wooden_sign.png" alt="My Progress" class="wood-sign-img">
-              <p class="wood-header-tagline">Track your learning, performance, and overall growth!</p>
+          <div class="qz-card qz-dashboard hub-card">
+            <div class="qz-dash-head">
+              <img src="assets/signs/progress_sign.png" alt="My Progress" class="qz-wood-sign">
+              <p class="qz-tagline">Track your learning, performance, and overall growth!</p>
             </div>
-            <div class="view-dashboard-body">
-              <div class="view-mascot-col">
-                <img src="assets/characters/fox_thumbs_up.png" alt="Fox Mascot" class="mascot-img-pencil">
-              </div>
-              <div class="quiz-modes-grid">
-                <div class="quiz-mode-card" data-prog-nav="2">
-                  <div class="quiz-mode-icon-circle bg-orange-glow"><span class="card-emoji-icon">📊</span></div>
-                  <div class="quiz-mode-info"><h3 class="quiz-mode-title">Overall Progress</h3><p class="quiz-mode-desc">Total syllabus completion</p></div>
-                </div>
-                <div class="quiz-mode-card" data-prog-nav="3">
-                  <div class="quiz-mode-icon-circle bg-purple-glow"><span class="card-emoji-icon">📚</span></div>
-                  <div class="quiz-mode-info"><h3 class="quiz-mode-title">Subject Progress</h3><p class="quiz-mode-desc">Subject breakdown</p></div>
-                </div>
-                <div class="quiz-mode-card" data-prog-nav="5">
-                  <div class="quiz-mode-icon-circle bg-gold-glow"><span class="card-emoji-icon">📋</span></div>
-                  <div class="quiz-mode-info"><h3 class="quiz-mode-title">Performance Reports</h3><p class="quiz-mode-desc">Scores & analytics</p></div>
-                </div>
-                <div class="quiz-mode-card" data-prog-nav="6">
-                  <div class="quiz-mode-icon-circle bg-red-glow"><span class="card-emoji-icon">🔥</span></div>
-                  <div class="quiz-mode-info"><h3 class="quiz-mode-title">Learning Streak</h3><p class="quiz-mode-desc">Daily study habit</p></div>
-                </div>
+            <div class="qz-dash-body">
+              <img src="assets/characters/fox_thumbs_up.png" alt="Fox giving thumbs up" class="qz-fox qz-fox-dash">
+              <div class="qz-mode-grid">
+                <button class="qz-mode-card" data-prog-nav="2">
+                  <img src="assets/icons/stat_chart_3d.png" alt="" class="qz-mode-icon">
+                  <span class="qz-mode-title">Overall Progress</span>
+                  <span class="qz-mode-desc">Total syllabus completion</span>
+                </button>
+                <button class="qz-mode-card" data-prog-nav="3">
+                  <img src="assets/icons/explore_subjects_book.png" alt="" class="qz-mode-icon">
+                  <span class="qz-mode-title">Subject Progress</span>
+                  <span class="qz-mode-desc">Subject breakdown</span>
+                </button>
+                <button class="qz-mode-card" data-prog-nav="5">
+                  <img src="assets/icons/ach_document.png" alt="" class="qz-mode-icon">
+                  <span class="qz-mode-title">Performance Reports</span>
+                  <span class="qz-mode-desc">Scores &amp; analytics</span>
+                </button>
+                <button class="qz-mode-card" data-prog-nav="6">
+                  <img src="assets/icons/stat_flame_3d.png" alt="" class="qz-mode-icon">
+                  <span class="qz-mode-title">Learning Streak</span>
+                  <span class="qz-mode-desc">Daily study habit</span>
+                </button>
               </div>
             </div>
           </div>
@@ -2286,57 +2049,34 @@
 
         <!-- SCREEN 1: ACHIEVEMENTS DASHBOARD -->
         <div class="flow-screen-panel active-screen" id="achScreen1" data-ach-screen="1">
-          <div class="view-dashboard-card ach-main-stage-card">
-            <div class="view-wood-header">
-              <img src="assets/illustrations/achievements_wooden_sign.png" alt="Achievements" class="wood-sign-img">
-              <p class="wood-header-tagline">Celebrate Your Learning Journey!<br>Earn badges, collect rewards, and level up!</p>
+          <div class="qz-card qz-dashboard hub-card">
+            <div class="qz-dash-head">
+              <img src="assets/signs/achievements_sign.png" alt="Achievements" class="qz-wood-sign">
+              <p class="qz-tagline">Celebrate Your Learning Journey! Earn badges and level up!</p>
             </div>
-
-            <div class="view-dashboard-body ach-dashboard-body-grid">
-              <div class="view-mascot-col ach-hero-mascot-col">
-                <img src="assets/characters/fox_with_trophy.png" alt="Fox with Trophy" class="mascot-img-pencil ach-mascot-trophy">
-              </div>
-
-              <div class="quiz-modes-grid ach-modes-2x2-grid">
-                <div class="quiz-mode-card ach-mode-card" data-ach-nav="2">
-                  <div class="quiz-mode-icon-circle bg-gold-glow">
-                    <img src="assets/icons/achievements/ach_mode_badges.png" alt="My Badges" class="asg-mode-3d-img">
-                  </div>
-                  <div class="quiz-mode-info">
-                    <h3 class="quiz-mode-title">My Badges</h3>
-                    <p class="quiz-mode-desc">View all 12 badges</p>
-                  </div>
-                </div>
-
-                <div class="quiz-mode-card ach-mode-card" data-ach-nav="5">
-                  <div class="quiz-mode-icon-circle bg-orange-glow">
-                    <img src="assets/icons/achievements/ach_mode_points.png" alt="My Points" class="asg-mode-3d-img">
-                  </div>
-                  <div class="quiz-mode-info">
-                    <h3 class="quiz-mode-title">My Points</h3>
-                    <p class="quiz-mode-desc">Level 5 • 1,250 XP</p>
-                  </div>
-                </div>
-
-                <div class="quiz-mode-card ach-mode-card" data-ach-nav="6">
-                  <div class="quiz-mode-icon-circle bg-purple-glow">
-                    <img src="assets/icons/achievements/ach_mode_certificates.png" alt="Certificates" class="asg-mode-3d-img">
-                  </div>
-                  <div class="quiz-mode-info">
-                    <h3 class="quiz-mode-title">Certificates</h3>
-                    <p class="quiz-mode-desc">3 Earned so far</p>
-                  </div>
-                </div>
-
-                <div class="quiz-mode-card ach-mode-card" data-ach-nav="7">
-                  <div class="quiz-mode-icon-circle bg-gold-glow">
-                    <img src="assets/icons/achievements/ach_mode_leaderboard.png" alt="Leaderboard" class="asg-mode-3d-img">
-                  </div>
-                  <div class="quiz-mode-info">
-                    <h3 class="quiz-mode-title">Leaderboard</h3>
-                    <p class="quiz-mode-desc">Rank #3 in class</p>
-                  </div>
-                </div>
+            <div class="qz-dash-body">
+              <img src="assets/characters/fox_with_trophy.png" alt="Fox with trophy" class="qz-fox qz-fox-dash">
+              <div class="qz-mode-grid">
+                <button class="qz-mode-card" data-ach-nav="2">
+                  <img src="assets/icons/achievements/ach_mode_badges.png" alt="" class="qz-mode-icon">
+                  <span class="qz-mode-title">My Badges</span>
+                  <span class="qz-mode-desc">View all 12 badges</span>
+                </button>
+                <button class="qz-mode-card" data-ach-nav="5">
+                  <img src="assets/icons/achievements/ach_mode_points.png" alt="" class="qz-mode-icon">
+                  <span class="qz-mode-title">My Points</span>
+                  <span class="qz-mode-desc">Level 5 • 1,250 XP</span>
+                </button>
+                <button class="qz-mode-card" data-ach-nav="6">
+                  <img src="assets/icons/achievements/ach_mode_certificates.png" alt="" class="qz-mode-icon">
+                  <span class="qz-mode-title">Certificates</span>
+                  <span class="qz-mode-desc">3 earned so far</span>
+                </button>
+                <button class="qz-mode-card" data-ach-nav="7">
+                  <img src="assets/icons/achievements/ach_mode_leaderboard.png" alt="" class="qz-mode-icon">
+                  <span class="qz-mode-title">Leaderboard</span>
+                  <span class="qz-mode-desc">Rank #3 in class</span>
+                </button>
               </div>
             </div>
           </div>
@@ -2920,23 +2660,34 @@
 
         <!-- SCREEN 1: AI BUDDY HOME -->
         <div class="flow-screen-panel active-screen" id="aiScreen1" data-ai-screen="1">
-          <div class="view-dashboard-card">
-            <div class="view-wood-header">
-              <img src="assets/illustrations/ai_buddy_wooden_sign.png" alt="AI Study Buddy" class="wood-sign-img">
-              <p class="wood-header-tagline">Your Smart Learning Friend!</p>
+          <div class="qz-card qz-dashboard hub-card">
+            <div class="qz-dash-head">
+              <img src="assets/signs/ai_buddy_sign.png" alt="AI Study Buddy" class="qz-wood-sign">
+              <p class="qz-tagline">Your Smart Learning Friend! What do you need help with?</p>
             </div>
-            <div class="view-dashboard-body">
-              <div class="view-mascot-col">
-                <img src="assets/characters/ai_robot_reading.png" alt="AI Robot Reading" class="mascot-img-laptop">
-              </div>
-              <div class="ai-home-features-card">
-                <div class="ai-features-list">
-                  <div class="ai-feature-row"><img src="assets/icons/ai_buddy/icon_check_green.png" class="ai-check-icon" alt="✓"><span>Ask Doubts Anytime</span></div>
-                  <div class="ai-feature-row"><img src="assets/icons/ai_buddy/icon_check_green.png" class="ai-check-icon" alt="✓"><span>Get Easy Explanations</span></div>
-                  <div class="ai-feature-row"><img src="assets/icons/ai_buddy/icon_check_green.png" class="ai-check-icon" alt="✓"><span>Practice Questions</span></div>
-                  <div class="ai-feature-row"><img src="assets/icons/ai_buddy/icon_check_green.png" class="ai-check-icon" alt="✓"><span>Learn with Examples</span></div>
-                </div>
-                <button class="btn-start-chat-purple" data-ai-nav="2">Start Chat ▶</button>
+            <div class="qz-dash-body">
+              <img src="assets/characters/ai_robot_reading.png" alt="AI robot reading" class="qz-fox qz-fox-dash">
+              <div class="qz-mode-grid">
+                <button class="qz-mode-card" data-ai-nav="3">
+                  <img src="assets/icons/ai_buddy/icon_ask_doubt.png" alt="" class="qz-mode-icon">
+                  <span class="qz-mode-title">Ask a Doubt</span>
+                  <span class="qz-mode-desc">Chat and get answers anytime</span>
+                </button>
+                <button class="qz-mode-card" data-ai-nav="4">
+                  <img src="assets/icons/ai_buddy/icon_explain_concept.png" alt="" class="qz-mode-icon">
+                  <span class="qz-mode-title">Easy Explanations</span>
+                  <span class="qz-mode-desc">Understand any topic step by step</span>
+                </button>
+                <button class="qz-mode-card" data-ai-nav="5">
+                  <img src="assets/icons/ai_buddy/icon_practice_questions.png" alt="" class="qz-mode-icon">
+                  <span class="qz-mode-title">Practice Questions</span>
+                  <span class="qz-mode-desc">Test yourself with quick questions</span>
+                </button>
+                <button class="qz-mode-card" data-ai-nav="7">
+                  <img src="assets/icons/ai_buddy/icon_study_plan.png" alt="" class="qz-mode-icon">
+                  <span class="qz-mode-title">My Study Plan</span>
+                  <span class="qz-mode-desc">A plan made just for you</span>
+                </button>
               </div>
             </div>
           </div>
@@ -3331,7 +3082,6 @@
         <!-- Class Selector -->
         <button class="class-picker-btn">
           <span>Class 3</span>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
         </button>
 
         <!-- Notification Bell -->
@@ -3341,7 +3091,7 @@
 
         <!-- Student Profile Capsule -->
         <div class="student-profile-capsule" title="Aarav's Profile">
-          <img src="assets/characters/aarav_avatar_clean.png" alt="Aarav S." class="profile-pic">
+          <img src="assets/characters/aarav_avatar.png" alt="Aarav S." class="profile-pic">
           <div class="profile-names">
             <span class="p-name">Aarav S.</span>
             <span class="p-pts">⭐ 320 Points <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
