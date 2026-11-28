@@ -974,7 +974,6 @@ function setJourneyStage(stageNum) {
 
 function renderJourneyStage(stageNum) {
   const bannerSlot = document.getElementById('journeyBannerSlot');
-  const rewardCard = document.getElementById('chapterRewardCard');
   const progressLabel = document.getElementById('journeyProgressLabel');
 
   const imgTheory = document.getElementById('imgIslandTheory');
@@ -995,6 +994,18 @@ function renderJourneyStage(stageNum) {
 
   if (!bannerSlot) return;
 
+  const lockedStepsByStage = {
+    1: ['video', 'game', 'challenge', 'treasure'],
+    3: ['game', 'challenge', 'treasure'],
+    5: ['challenge', 'treasure'],
+    7: ['treasure'],
+    9: []
+  };
+  const lockedSteps = lockedStepsByStage[stageNum] || [];
+  document.querySelectorAll('#journeySteppingStonesContainer .stepping-island').forEach(island => {
+    island.classList.toggle('island-locked', lockedSteps.includes(island.dataset.step));
+  });
+
   // Reset pulsing halos and sparkle fx
   if (haloTheory) haloTheory.style.display = 'none';
   if (haloVideo) haloVideo.style.display = 'none';
@@ -1002,8 +1013,6 @@ function renderJourneyStage(stageNum) {
   if (haloChallenge) haloChallenge.style.display = 'none';
   if (haloTreasure) haloTreasure.style.display = 'none';
   if (sparkleTreasure) sparkleTreasure.style.display = 'none';
-
-  if (rewardCard) rewardCard.style.display = 'none';
 
   if (stageNum === 1) {
     // 1. Chapter Journey - Start
@@ -1018,10 +1027,10 @@ function renderJourneyStage(stageNum) {
     if (imgTheory) imgTheory.src = 'assets/illustrations/island_theory_active.png';
     if (haloTheory) haloTheory.style.display = 'block';
 
-    if (imgVideo) imgVideo.src = 'assets/illustrations/island_video_locked.png';
-    if (imgGame) imgGame.src = 'assets/illustrations/island_game_locked.png';
-    if (imgChallenge) imgChallenge.src = 'assets/illustrations/island_challenge_locked.png';
-    if (imgTreasure) imgTreasure.src = 'assets/illustrations/island_treasure_locked.png';
+    if (imgVideo) imgVideo.src = 'assets/illustrations/island_video_active.png';
+    if (imgGame) imgGame.src = 'assets/illustrations/island_game_active.png';
+    if (imgChallenge) imgChallenge.src = 'assets/illustrations/island_challenge_active.png';
+    if (imgTreasure) imgTreasure.src = 'assets/illustrations/island_treasure_done.png';
 
   } else if (stageNum === 3) {
     // 3. Theory Completed - Video Unlocked
@@ -1037,9 +1046,9 @@ function renderJourneyStage(stageNum) {
     if (imgVideo) imgVideo.src = 'assets/illustrations/island_video_active.png';
     if (haloVideo) haloVideo.style.display = 'block';
 
-    if (imgGame) imgGame.src = 'assets/illustrations/island_game_locked.png';
-    if (imgChallenge) imgChallenge.src = 'assets/illustrations/island_challenge_locked.png';
-    if (imgTreasure) imgTreasure.src = 'assets/illustrations/island_treasure_locked.png';
+    if (imgGame) imgGame.src = 'assets/illustrations/island_game_active.png';
+    if (imgChallenge) imgChallenge.src = 'assets/illustrations/island_challenge_active.png';
+    if (imgTreasure) imgTreasure.src = 'assets/illustrations/island_treasure_done.png';
 
   } else if (stageNum === 5) {
     // 5. Video Completed - Game Practice Unlocked
@@ -1056,8 +1065,8 @@ function renderJourneyStage(stageNum) {
     if (imgGame) imgGame.src = 'assets/illustrations/island_game_active.png';
     if (haloGame) haloGame.style.display = 'block';
 
-    if (imgChallenge) imgChallenge.src = 'assets/illustrations/island_challenge_locked.png';
-    if (imgTreasure) imgTreasure.src = 'assets/illustrations/island_treasure_locked.png';
+    if (imgChallenge) imgChallenge.src = 'assets/illustrations/island_challenge_active.png';
+    if (imgTreasure) imgTreasure.src = 'assets/illustrations/island_treasure_done.png';
 
   } else if (stageNum === 7) {
     // 7. Game Practice Completed - Class Challenge Unlocked
@@ -1075,7 +1084,7 @@ function renderJourneyStage(stageNum) {
     if (imgChallenge) imgChallenge.src = 'assets/illustrations/island_challenge_active.png';
     if (haloChallenge) haloChallenge.style.display = 'block';
 
-    if (imgTreasure) imgTreasure.src = 'assets/illustrations/island_treasure_locked.png';
+    if (imgTreasure) imgTreasure.src = 'assets/illustrations/island_treasure_done.png';
 
   } else if (stageNum === 9) {
     // 9. Chapter Completed - Treasure Unlocked
@@ -1100,8 +1109,6 @@ function renderJourneyStage(stageNum) {
 
     if (haloTreasure) haloTreasure.style.display = 'block';
     if (sparkleTreasure) sparkleTreasure.style.display = 'block';
-
-    if (rewardCard) rewardCard.style.display = 'flex';
   }
 }
 
@@ -1603,8 +1610,129 @@ function qzShowHistoryEntry(i) {
 // ==========================================================================
 
 // 1. ASSIGNMENTS FLOW
+const ASG_QUESTIONS = [
+  { title: '1. Add the following numbers:', eq: '124 + 215 = ?', answer: '339' },
+  { title: '2. Add the following numbers:', eq: '245 + 132 = ?', answer: '377' },
+  { title: '3. Add the following numbers:', eq: '364 + 128 = ?', answer: '492' },
+  { title: '4. Find the sum:', eq: '418 + 256 = ?', answer: '674' },
+  { title: '5. Aarav has 155 marbles and gets 125 more. Total marbles?', eq: '155 + 125 = ?', answer: '280' }
+];
 let currentAsgScreen = 1;
+let asgCurrentQuestion = 0;
+let asgUserAnswers = new Array(ASG_QUESTIONS.length).fill('');
+let asgReviewMode = false;
+
+function saveCurrentAsgInput() {
+  const input = document.getElementById('asgTextInput');
+  if (input && asgCurrentQuestion >= 0 && asgCurrentQuestion < ASG_QUESTIONS.length) {
+    asgUserAnswers[asgCurrentQuestion] = input.value.trim();
+  }
+}
+
+function getAsgStats() {
+  let answered = 0;
+  let correct = 0;
+  let wrong = 0;
+  ASG_QUESTIONS.forEach((q, idx) => {
+    const val = (asgUserAnswers[idx] || '').trim();
+    if (val !== '') {
+      answered++;
+      if (val === q.answer) correct++;
+      else wrong++;
+    }
+  });
+  return {
+    total: ASG_QUESTIONS.length,
+    answered,
+    unanswered: ASG_QUESTIONS.length - answered,
+    correct,
+    wrong,
+    score: correct * 2,
+    maxScore: ASG_QUESTIONS.length * 2
+  };
+}
+
+function renderAsgQuestion() {
+  const q = ASG_QUESTIONS[asgCurrentQuestion];
+  const hudCounter = document.getElementById('asgHudCounter');
+  const titleEl = document.getElementById('asgQuestionTitle');
+  const eqEl = document.getElementById('asgEquationLarge');
+  const inputEl = document.getElementById('asgTextInput');
+  const dotsEl = document.getElementById('asgDots');
+  const prevBtn = document.getElementById('asgPrevBtn');
+  const nextBtn = document.getElementById('asgNextBtn');
+  const feedbackEl = document.getElementById('asgReviewFeedback');
+
+  if (!q) return;
+  if (hudCounter) hudCounter.textContent = `Q ${asgCurrentQuestion + 1} of ${ASG_QUESTIONS.length}`;
+  if (titleEl) titleEl.textContent = q.title;
+  if (eqEl) eqEl.textContent = q.eq;
+
+  if (inputEl) {
+    inputEl.value = asgUserAnswers[asgCurrentQuestion] || '';
+    inputEl.readOnly = asgReviewMode;
+    if (currentAsgScreen === 5 && !asgReviewMode) inputEl.focus();
+  }
+
+  if (dotsEl) {
+    dotsEl.innerHTML = ASG_QUESTIONS.map((_, idx) => {
+      const answered = (asgUserAnswers[idx] || '').trim() !== '';
+      const cls = ['asg-dot'];
+      if (answered) cls.push('dot-answered');
+      if (idx === asgCurrentQuestion) cls.push('dot-current');
+      return `<button type="button" class="${cls.join(' ')}" data-asg-q="${idx}" title="Question ${idx + 1}">${idx + 1}</button>`;
+    }).join('');
+  }
+
+  if (prevBtn) {
+    prevBtn.textContent = asgCurrentQuestion === 0
+      ? (asgReviewMode ? '< Result' : '< Instructions')
+      : '< Previous';
+  }
+  if (nextBtn) {
+    if (asgCurrentQuestion === ASG_QUESTIONS.length - 1) {
+      nextBtn.textContent = asgReviewMode ? 'Back to Result ▶' : 'Finish & Submit ▶';
+    } else {
+      nextBtn.textContent = 'Next >';
+    }
+  }
+
+  if (feedbackEl) {
+    if (asgReviewMode) {
+      const userVal = (asgUserAnswers[asgCurrentQuestion] || '').trim();
+      const isRight = userVal === q.answer;
+      feedbackEl.hidden = false;
+      feedbackEl.className = `asg-review-feedback ${isRight ? 'is-correct' : 'is-wrong'}`;
+      feedbackEl.textContent = isRight
+        ? `✓ Correct! Your answer: ${userVal}`
+        : `✕ ${userVal ? `Your answer: ${userVal}` : 'Not answered'} • Correct answer: ${q.answer}`;
+    } else {
+      feedbackEl.hidden = true;
+    }
+  }
+}
+
+function updateAsgSubmitSummary() {
+  const summary = document.getElementById('asgAnsweredSummary');
+  if (!summary) return;
+  const stats = getAsgStats();
+  summary.innerHTML = `You have answered <strong>${stats.answered} out of ${stats.total}</strong> questions.`;
+}
+
+function updateAsgResultSummary() {
+  const stats = getAsgStats();
+  const scoreEl = document.getElementById('asgScoreBig');
+  const correctEl = document.getElementById('asgStatCorrect');
+  const wrongEl = document.getElementById('asgStatWrong');
+  const unansweredEl = document.getElementById('asgStatUnanswered');
+  if (scoreEl) scoreEl.textContent = `${stats.score} / ${stats.maxScore}`;
+  if (correctEl) correctEl.textContent = `${stats.correct}`;
+  if (wrongEl) wrongEl.textContent = `${stats.wrong}`;
+  if (unansweredEl) unansweredEl.textContent = `${stats.unanswered}`;
+}
+
 function setAssignmentsScreen(screenNum) {
+  if (currentAsgScreen === 5) saveCurrentAsgInput();
   currentAsgScreen = screenNum;
   document.querySelectorAll('[data-asg-step]').forEach(pill => {
     const s = parseInt(pill.getAttribute('data-asg-step'), 10);
@@ -1614,7 +1742,10 @@ function setAssignmentsScreen(screenNum) {
     const s = parseInt(panel.getAttribute('data-asg-screen'), 10);
     panel.classList.toggle('active-screen', s === screenNum);
   });
+  if (screenNum === 5) renderAsgQuestion();
+  if (screenNum === 6) updateAsgSubmitSummary();
   if (screenNum === 8) {
+    updateAsgResultSummary();
     if (typeof playSound === 'function') playSound('celebration');
     if (typeof triggerConfetti === 'function') triggerConfetti(window.innerWidth / 2, window.innerHeight / 2 - 50);
   }
@@ -1628,22 +1759,103 @@ function initAssignmentsFlow() {
       setAssignmentsScreen(step);
     });
   });
+
   const btnReset = document.getElementById('btnResetAsgFlow');
   if (btnReset) {
     btnReset.addEventListener('click', () => {
       if (typeof playSound === 'function') playSound('pop');
+      asgCurrentQuestion = 0;
+      asgUserAnswers = new Array(ASG_QUESTIONS.length).fill('');
+      asgReviewMode = false;
       setAssignmentsScreen(1);
     });
   }
+
+  const inputEl = document.getElementById('asgTextInput');
+  if (inputEl) {
+    inputEl.addEventListener('input', () => {
+      asgUserAnswers[asgCurrentQuestion] = inputEl.value.trim();
+      const dot = document.querySelector(`#asgDots .asg-dot[data-asg-q="${asgCurrentQuestion}"]`);
+      if (dot) dot.classList.toggle('dot-answered', asgUserAnswers[asgCurrentQuestion] !== '');
+    });
+    inputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        document.getElementById('asgNextBtn')?.click();
+      }
+    });
+  }
+
+  document.getElementById('asgDots')?.addEventListener('click', (e) => {
+    const dot = e.target.closest('[data-asg-q]');
+    if (!dot) return;
+    saveCurrentAsgInput();
+    asgCurrentQuestion = parseInt(dot.getAttribute('data-asg-q'), 10);
+    if (typeof playSound === 'function') playSound('pop');
+    renderAsgQuestion();
+  });
+
+  document.getElementById('asgPrevBtn')?.addEventListener('click', () => {
+    saveCurrentAsgInput();
+    if (typeof playSound === 'function') playSound('pop');
+    if (asgCurrentQuestion > 0) {
+      asgCurrentQuestion--;
+      renderAsgQuestion();
+    } else {
+      setAssignmentsScreen(asgReviewMode ? 8 : 4);
+    }
+  });
+
+  document.getElementById('asgNextBtn')?.addEventListener('click', () => {
+    saveCurrentAsgInput();
+    if (typeof playSound === 'function') playSound('pop');
+    if (asgCurrentQuestion < ASG_QUESTIONS.length - 1) {
+      asgCurrentQuestion++;
+      renderAsgQuestion();
+    } else {
+      setAssignmentsScreen(asgReviewMode ? 8 : 6);
+    }
+  });
+
+  document.getElementById('asgStartBtn')?.addEventListener('click', () => {
+    asgCurrentQuestion = 0;
+    asgReviewMode = false;
+  });
+
+  document.getElementById('asgReviewAnswersBtn')?.addEventListener('click', () => {
+    asgCurrentQuestion = 0;
+    asgReviewMode = false;
+  });
+
+  document.getElementById('asgViewAnswersBtn')?.addEventListener('click', () => {
+    if (typeof playSound === 'function') playSound('pop');
+    asgCurrentQuestion = 0;
+    asgReviewMode = true;
+    setAssignmentsScreen(5);
+  });
+
+  document.getElementById('asgTryAgainBtn')?.addEventListener('click', () => {
+    if (typeof playSound === 'function') playSound('pop');
+    asgCurrentQuestion = 0;
+    asgUserAnswers = new Array(ASG_QUESTIONS.length).fill('');
+    asgReviewMode = false;
+    setAssignmentsScreen(4);
+  });
+
   document.addEventListener('click', (e) => {
     const trigger = e.target.closest('[data-asg-nav]');
     if (trigger) {
       e.preventDefault();
       const targetScreen = parseInt(trigger.getAttribute('data-asg-nav'), 10);
+      if (targetScreen === 5 && !trigger.id) {
+        asgReviewMode = false;
+      }
       if (typeof playSound === 'function') playSound('pop');
       setAssignmentsScreen(targetScreen);
     }
   });
+
+  renderAsgQuestion();
 }
 
 // 2. LIVE CLASSES FLOW
@@ -1679,6 +1891,18 @@ function initLiveClassesFlow() {
       setLiveClassesScreen(1);
     });
   }
+  document.getElementById('liveToggleMic')?.addEventListener('click', function () {
+    if (typeof playSound === 'function') playSound('pop');
+    this.classList.toggle('is-active-ctrl');
+  });
+  document.getElementById('liveToggleCam')?.addEventListener('click', function () {
+    if (typeof playSound === 'function') playSound('pop');
+    this.classList.toggle('is-active-ctrl');
+  });
+  document.getElementById('liveToggleHand')?.addEventListener('click', function () {
+    if (typeof playSound === 'function') playSound('chime');
+    this.classList.toggle('is-hand-raised');
+  });
   document.addEventListener('click', (e) => {
     const trigger = e.target.closest('[data-live-nav]');
     if (trigger) {

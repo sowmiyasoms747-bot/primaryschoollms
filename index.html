@@ -447,11 +447,6 @@
 
         <!-- Syllabus Header Bar: Dropdown Pill & Progress Bar -->
         <div class="syllabus-header-bar">
-          <div class="class-dropdown-pill">
-            <span>Maths - Class 3</span>
-            <span class="dropdown-arrow">▼</span>
-          </div>
-
           <div class="chapter-overall-progress">
             <span class="progress-lbl">Overall Progress:</span>
             <span class="progress-pct">80%</span>
@@ -545,7 +540,6 @@
             </div>
           </div>
         </div>
-
       </section>
 
       <!-- ====================================================================
@@ -625,58 +619,45 @@
               <!-- Island 1: Theory -->
               <div class="stepping-island" data-step="theory" data-station="theory" id="nodeTheory" title="Theory Lesson (Click to Start)">
                 <img src="assets/illustrations/island_theory_active.png" alt="Theory Island" class="island-img" id="imgIslandTheory">
+                <span class="island-label">Theory</span>
                 <div class="island-halo-pulse pulse-halo-green" id="haloTheory"></div>
               </div>
 
               <!-- Island 2: Video -->
-              <div class="stepping-island" data-step="video" data-station="video" id="nodeVideo" title="Video Lesson">
-                <img src="assets/illustrations/island_video_locked.png" alt="Video Island" class="island-img" id="imgIslandVideo">
+              <div class="stepping-island island-locked" data-step="video" data-station="video" id="nodeVideo" title="Video Lesson">
+                <img src="assets/illustrations/island_video_active.png" alt="Video Island" class="island-img" id="imgIslandVideo">
+                <img src="assets/learning_plan/badge_lock_clean.png" alt="Locked" class="island-lock-badge">
+                <span class="island-label">Video</span>
                 <div class="island-halo-pulse pulse-halo-purple" id="haloVideo" style="display: none;"></div>
               </div>
 
               <!-- Island 3: Game Practice -->
-              <div class="stepping-island" data-step="game" data-station="game" id="nodeGame" title="Game Practice">
-                <img src="assets/illustrations/island_game_locked.png" alt="Game Practice Island" class="island-img" id="imgIslandGame">
+              <div class="stepping-island island-locked" data-step="game" data-station="game" id="nodeGame" title="Game Practice">
+                <img src="assets/illustrations/island_game_active.png" alt="Game Practice Island" class="island-img" id="imgIslandGame">
+                <img src="assets/learning_plan/badge_lock_clean.png" alt="Locked" class="island-lock-badge">
+                <span class="island-label">Game Practice</span>
                 <div class="island-halo-pulse pulse-halo-yellow" id="haloGame" style="display: none;"></div>
               </div>
 
               <!-- Island 4: Class Challenge -->
-              <div class="stepping-island" data-step="challenge" data-station="challenge" id="nodeChallenge" title="Class Challenge">
-                <img src="assets/illustrations/island_challenge_locked.png" alt="Class Challenge Island" class="island-img" id="imgIslandChallenge">
+              <div class="stepping-island island-locked" data-step="challenge" data-station="challenge" id="nodeChallenge" title="Class Challenge">
+                <img src="assets/illustrations/island_challenge_active.png" alt="Class Challenge Island" class="island-img" id="imgIslandChallenge">
+                <img src="assets/learning_plan/badge_lock_clean.png" alt="Locked" class="island-lock-badge">
+                <span class="island-label">Class Challenge</span>
                 <div class="island-halo-pulse pulse-halo-gold" id="haloChallenge" style="display: none;"></div>
               </div>
 
               <!-- Island 5: Treasure Reward -->
-              <div class="stepping-island" data-step="treasure" data-station="treasure" id="nodeTreasure" title="Treasure Reward">
-                <img src="assets/illustrations/island_treasure_locked.png" alt="Treasure Reward Island" class="island-img" id="imgIslandTreasure">
+              <div class="stepping-island island-locked" data-step="treasure" data-station="treasure" id="nodeTreasure" title="Treasure Reward">
+                <img src="assets/illustrations/island_treasure_done.png" alt="Treasure Reward Island" class="island-img" id="imgIslandTreasure">
+                <img src="assets/learning_plan/badge_lock_clean.png" alt="Locked" class="island-lock-badge">
+                <span class="island-label">Treasure Reward</span>
                 <div class="island-halo-pulse pulse-halo-treasure" id="haloTreasure" style="display: none;"></div>
                 <div class="treasure-sparkle-fx" id="treasureSparkleFx" style="display: none;"></div>
               </div>
             </div>
           </div>
         </section>
-
-          <!-- Stage 9 Celebration Rewards Card (Revealed upon completing Chapter) -->
-          <div class="chapter-reward-congrats-card" id="chapterRewardCard" style="display: none;">
-            <div class="reward-card-left">
-              <span class="gift-box-icon">🎁</span>
-              <div class="reward-text-group">
-                <h4 class="reward-title">Congratulations! You've completed the Addition chapter!</h4>
-                <p class="reward-sub">You earned bonus stars and unlocked a new chapter mastery badge!</p>
-              </div>
-            </div>
-            <div class="reward-card-badges">
-              <div class="reward-badge-capsule stars-capsule">
-                <span class="star-icon">⭐</span>
-                <span>+50 Stars</span>
-              </div>
-              <div class="reward-badge-capsule trophy-capsule">
-                <span class="trophy-icon">👑</span>
-                <span>Chapter Badge (Addition Expert)</span>
-              </div>
-              <button class="btn-claim-chest" id="btnClaimChest">Open Treasure 📦✨</button>
-            </div>
-          </div>
       </section>
 
             <!-- ====================================================================
@@ -1386,7 +1367,7 @@
                 <div class="inst-detail-item"><span class="inst-item-icon"><img src="assets/icons/achievements/ach_calendar.png" class="pill-icon-inline" alt="Date"></span><span class="inst-item-label">Due Date :</span><span class="inst-item-val">20 Nov 2026, 11:59 PM</span></div>
                 <div class="inst-detail-item"><span class="inst-item-icon"><img src="assets/icons/achievements/ach_star.png" class="pill-icon-inline" alt="Marks"></span><span class="inst-item-label">Marks :</span><span class="inst-item-val">10</span></div>
               </div>
-              <button class="btn-start-quiz-green-giant" data-asg-nav="5">Start Assignment ▶</button>
+              <button class="btn-start-quiz-green-giant" id="asgStartBtn" data-asg-nav="5">Start Assignment ▶</button>
             </div>
             <img src="assets/characters/fox_thumbs_up.png" alt="Fox Thumbs Up" class="quiz-fox-thumbs-corner">
           </div>
@@ -1396,17 +1377,19 @@
         <div class="flow-screen-panel" id="asgScreen5" data-asg-screen="5">
           <div class="quiz-hud-top-bar">
             <div class="hud-subject-pill"><img src="assets/icons/achievements/ach_star.png" class="pill-icon-inline" alt="Star"> Maths – Addition</div>
-            <div class="hud-counter-pill">Q 2 of 5</div>
+            <div class="asg-progress-dots" id="asgDots" aria-label="Assignment questions"></div>
+            <div class="hud-counter-pill" id="asgHudCounter">Q 1 of 5</div>
           </div>
           <div class="view-dashboard-card asg-work-card">
-            <h2 class="asg-question-title">2. Add the following numbers:</h2>
-            <div class="asg-equation-large">245 + 132 = ?</div>
+            <h2 class="asg-question-title" id="asgQuestionTitle">1. Add the following numbers:</h2>
+            <div class="asg-equation-large" id="asgEquationLarge">124 + 215 = ?</div>
             <div class="asg-input-wrap">
-              <input type="text" class="asg-text-input" value="377" placeholder="Type your answer...">
+              <input type="text" class="asg-text-input" id="asgTextInput" inputmode="numeric" placeholder="Type your answer...">
             </div>
+            <div class="asg-review-feedback" id="asgReviewFeedback" hidden></div>
             <div class="asg-nav-bottom-bar">
-              <button class="btn-quiz-back" data-asg-nav="4">&lt; Previous</button>
-              <button class="btn-start-quiz-green btn-asg-next" data-asg-nav="6">Next &gt;</button>
+              <button class="btn-quiz-back" id="asgPrevBtn" type="button">&lt; Previous</button>
+              <button class="btn-start-quiz-green btn-asg-next" id="asgNextBtn" type="button">Next &gt;</button>
             </div>
           </div>
         </div>
@@ -1414,15 +1397,21 @@
         <!-- SCREEN 6: SUBMIT ASSIGNMENT -->
         <div class="flow-screen-panel" id="asgScreen6" data-asg-screen="6">
           <div class="view-dashboard-card asg-submit-card">
-            <div class="asg-submit-icon-circ">
-              <img src="assets/icons/achievements/ach_clipboard_blue.png" alt="Clipboard" class="submit-clip-img">
-              <div class="submit-check-badge"><img src="assets/icons/achievements/ach_green_check.png" class="status-icon-inline" alt="✓"></div>
-            </div>
-            <h2 class="submit-main-heading">Ready to Submit?</h2>
-            <p class="submit-subheading">You have answered 5 out of 5 questions.</p>
-            <div class="submit-actions-group">
-              <button class="btn-start-quiz-green-giant" data-asg-nav="7">Submit Assignment ▶</button>
-              <button class="btn-review-answers" data-asg-nav="5">✏️ Review Answers</button>
+            <div class="asg-stage-split">
+              <img src="assets/characters/fox_celebrating.png" alt="Celebrating Fox" class="asg-stage-fox">
+              <div class="asg-stage-main">
+                <div class="asg-submit-icon-circ">
+                  <span class="asg-burst-rays" aria-hidden="true"></span>
+                  <img src="assets/icons/achievements/ach_clipboard_purple.png" alt="Clipboard" class="submit-clip-img">
+                  <div class="submit-check-badge"><img src="assets/icons/achievements/ach_green_check.png" class="status-icon-inline" alt="✓"></div>
+                </div>
+                <h2 class="submit-main-heading">Ready to Submit?</h2>
+                <p class="submit-subheading" id="asgAnsweredSummary">You have answered <strong>0 out of 5</strong> questions.</p>
+                <div class="submit-actions-group">
+                  <button class="btn-start-quiz-green-giant" data-asg-nav="7">Submit Assignment ▶</button>
+                  <button class="btn-review-answers" id="asgReviewAnswersBtn" data-asg-nav="5">✏️ Review Answers</button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -1430,13 +1419,20 @@
         <!-- SCREEN 7: SUBMISSION - UNDER REVIEW -->
         <div class="flow-screen-panel" id="asgScreen7" data-asg-screen="7">
           <div class="view-dashboard-card asg-review-card">
-            <div class="hourglass-anim-wrap"><span class="hourglass-big-icon">⏳</span></div>
-            <h2 class="review-main-title">Assignment Submitted!</h2>
-            <p class="review-body-desc">Your assignment has been submitted successfully and is under review by your teacher.</p>
-            <div class="review-status-capsule">Status: In Review</div>
-            <div class="review-buttons-row">
-              <button class="btn-result-action btn-back-quizzes" data-asg-nav="8">View Graded Result ▶</button>
-              <button class="btn-result-action btn-review" data-asg-nav="1">Back to Assignments</button>
+            <div class="asg-stage-split">
+              <img src="assets/characters/fox_reading_sitting.png" alt="Fox Reading" class="asg-stage-fox">
+              <div class="asg-stage-main">
+                <div class="hourglass-anim-wrap">
+                  <img src="assets/icons/ach_hourglass.png" alt="Under Review" class="hourglass-big-img">
+                </div>
+                <h2 class="review-main-title">Assignment Submitted!</h2>
+                <p class="review-body-desc">Your assignment has been submitted successfully and is under review by your teacher.</p>
+                <div class="review-status-capsule">Status: In Review</div>
+                <div class="review-buttons-row">
+                  <button class="btn-result-action btn-back-quizzes" data-asg-nav="8">View Graded Result ▶</button>
+                  <button class="btn-result-action btn-review" data-asg-nav="1">Back to Assignments</button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -1444,24 +1440,31 @@
         <!-- SCREEN 8: GRADED RESULT -->
         <div class="flow-screen-panel" id="asgScreen8" data-asg-screen="8">
           <div class="quiz-result-stage-card">
-            <div class="result-trophy-banner-wrap"><img src="assets/illustrations/trophy_quiz_completed.png" alt="Result" class="trophy-completed-img"></div>
+            <div class="result-trophy-banner-wrap asg-result-banner-wrap">
+              <div class="asg-trophy-stars-row">
+                <img src="assets/icons/achievements/ach_star.png" alt="" class="asg-banner-star side-star">
+                <img src="assets/icons/ach_trophy.png" alt="Assignment Trophy" class="asg-banner-trophy">
+                <img src="assets/icons/achievements/ach_star.png" alt="" class="asg-banner-star side-star">
+              </div>
+              <div class="asg-result-ribbon">Assignment Result</div>
+            </div>
             <div class="result-body-layout">
               <div class="result-score-col">
-                <img src="assets/characters/fox_result.png" alt="Fox Result" class="fox-result-cheer-img">
+                <img src="assets/characters/fox_thumbs_up.png" alt="Fox Result" class="fox-result-cheer-img">
                 <div class="result-score-box">
                   <span class="score-box-sub">Score</span>
-                  <h1 class="score-box-big">8 / 10</h1>
+                  <h1 class="score-box-big" id="asgScoreBig">8 / 10</h1>
                 </div>
               </div>
               <div class="result-stats-col">
-                <div class="result-stat-item item-green"><div class="stat-left"><img src="assets/icons/achievements/ach_green_check.png" class="pill-icon-inline" alt="✓"><span class="stat-name">Correct Answers</span></div><span class="stat-number">4</span></div>
-                <div class="result-stat-item item-red"><div class="stat-left"><img src="assets/icons/achievements/ach_red_x.png" class="pill-icon-inline" alt="✕"><span class="stat-name">Wrong Answers</span></div><span class="stat-number">1</span></div>
-                <div class="result-stat-item item-blue"><div class="stat-left"><img src="assets/icons/achievements/ach_clock.png" class="pill-icon-inline" alt="Clock"><span class="stat-name">Not Answered</span></div><span class="stat-number">0</span></div>
+                <div class="result-stat-item item-green"><div class="stat-left"><img src="assets/icons/achievements/ach_green_check.png" class="pill-icon-inline" alt="✓"><span class="stat-name">Correct Answers :</span></div><span class="stat-number" id="asgStatCorrect">4</span></div>
+                <div class="result-stat-item item-red"><div class="stat-left"><img src="assets/icons/ach_red_x.png" class="pill-icon-inline" alt="✕"><span class="stat-name">Wrong Answers :</span></div><span class="stat-number" id="asgStatWrong">1</span></div>
+                <div class="result-stat-item item-blue"><div class="stat-left"><img src="assets/icons/ach_clock.png" class="pill-icon-inline" alt="Clock"><span class="stat-name">Not Answered :</span></div><span class="stat-number" id="asgStatUnanswered">0</span></div>
               </div>
             </div>
             <div class="result-actions-row">
-              <button class="btn-result-action btn-review" data-asg-nav="5">👁️ View Answers</button>
-              <button class="btn-result-action btn-retry" data-asg-nav="4">Try Again</button>
+              <button class="btn-result-action btn-review" id="asgViewAnswersBtn" type="button">👁️ View Answers</button>
+              <button class="btn-result-action btn-retry" id="asgTryAgainBtn" type="button">🔄 Try Again</button>
               <button class="btn-result-action btn-back-quizzes" data-asg-nav="9">My Assignments ▶</button>
             </div>
           </div>
@@ -1473,7 +1476,10 @@
             <span class="bc-link" data-asg-nav="1">Assignments</span><span class="bc-sep">></span><span class="bc-curr">My Assignments</span>
           </div>
           <div class="quiz-results-history-stage-card">
-            <div class="results-wood-title-wrap"><img src="assets/illustrations/assignments_wooden_sign.png" alt="My Assignments" class="results-wood-title-img"></div>
+            <div class="results-wood-title-wrap asg-wood-banner-wrap">
+              <img src="assets/Assignement/Glossy Cartoon Wooden Signboard with Green Leaves.png" alt="" class="asg-wood-banner-img">
+              <span class="asg-wood-banner-text">My Assignments</span>
+            </div>
             <div class="results-table-card">
               <table class="quiz-history-table">
                 <thead>
@@ -1579,7 +1585,15 @@
           <div class="view-dashboard-card live-details-card">
             <div class="live-details-layout">
               <div class="live-chalkboard-preview">
-                <img src="assets/illustrations/live_blackboard_addition_3d.png" alt="Maths Addition Blackboard" class="live-details-chalkboard-img">
+                <div class="live-board-card live-board-green" aria-label="Maths Addition Blackboard">
+                  <span class="board-topic-tag">Chapter 2 • Addition</span>
+                  <div class="board-eq-row">234 + 125 = ?</div>
+                  <div class="board-vertical-sum">
+                    <div>&nbsp;&nbsp;2 3 4</div>
+                    <div>+ 1 2 5</div>
+                    <div class="board-sum-line">3 5 9</div>
+                  </div>
+                </div>
               </div>
               <div class="live-details-meta">
                 <h2 class="live-detail-heading">Maths – Addition</h2>
@@ -1587,7 +1601,7 @@
                 <div class="live-meta-list">
                   <div class="meta-item"><img src="assets/icons/live/live_mode_upcoming.png" class="detail-inline-icon" alt="Date"><span class="meta-label">Date :</span><span class="meta-val">19 Nov 2026</span></div>
                   <div class="meta-item"><img src="assets/icons/ach_clock.png" class="detail-inline-icon" alt="Time"><span class="meta-label">Time :</span><span class="meta-val">11:00 AM – 11:45 AM</span></div>
-                  <div class="meta-item"><img src="assets/characters/aarav_avatar.png" class="detail-inline-icon circle-avatar" alt="Teacher"><span class="meta-label">Teacher :</span><span class="meta-val">Ms. Nandhini</span></div>
+                  <div class="meta-item"><img src="assets/characters/teacher_512.png" class="detail-inline-icon circle-avatar" alt="Teacher"><span class="meta-label">Teacher :</span><span class="meta-val">Ms. Nandhini</span></div>
                 </div>
                 <button class="btn-start-quiz-green-giant btn-join-details" data-live-nav="4">Join Live Class ▶</button>
               </div>
@@ -1623,7 +1637,31 @@
             </div>
             <div class="live-room-video-grid">
               <div class="teacher-main-feed-box">
-                <img src="assets/illustrations/live_teacher_ms_nandhini.png" alt="Teacher Ms. Nandhini" class="live-teacher-feed-img">
+                <div class="live-stage-scene">
+                  <div class="live-teacher-cam-card">
+                    <div class="live-teacher-photo-wrap">
+                      <img src="assets/characters/teacher_512.png" alt="Teacher Ms. Nandhini" class="live-teacher-portrait">
+                    </div>
+                    <div class="live-teacher-name-pill">
+                      <span class="speaking-dot" aria-hidden="true"></span>
+                      <span>Ms. Nandhini</span>
+                    </div>
+                  </div>
+                  <div class="live-whiteboard-panel">
+                    <div class="wb-header-row">
+                      <span class="wb-badge">Whiteboard</span>
+                      <span class="wb-topic">Column Addition</span>
+                    </div>
+                    <div class="wb-horiz-eq">234 + 125 = ?</div>
+                    <div class="wb-place-table" aria-label="234 plus 125 equals 359">
+                      <div class="wb-place-heads"><span></span><span>H</span><span>T</span><span>O</span></div>
+                      <div class="wb-num-row"><span></span><span>2</span><span>3</span><span>4</span></div>
+                      <div class="wb-num-row wb-plus-row"><span>+</span><span>1</span><span>2</span><span>5</span></div>
+                      <div class="wb-num-row wb-ans-row"><span></span><span>3</span><span>5</span><span>9</span></div>
+                    </div>
+                    <div class="wb-tip-pill">Add Ones (O) → Tens (T) → Hundreds (H)</div>
+                  </div>
+                </div>
               </div>
               <div class="students-cam-column">
                 <div class="student-thumb-box"><img src="assets/illustrations/live_student_arjun.png" class="student-feed-img" alt="Arjun"><span class="student-name-tag">Arjun</span></div>
@@ -1633,12 +1671,12 @@
             </div>
             <div class="live-room-controls-bar">
               <div class="room-media-btns">
-                <button class="meeting-ctrl-btn"><img src="assets/icons/live/ctrl_mic_muted.png" class="ctrl-btn-img" alt="Mic"></button>
-                <button class="meeting-ctrl-btn"><img src="assets/icons/live/ctrl_cam.png" class="ctrl-btn-img" alt="Cam"></button>
-                <button class="meeting-ctrl-btn"><img src="assets/icons/live/ctrl_screenshare.png" class="ctrl-btn-img" alt="Share"></button>
-                <button class="meeting-ctrl-btn"><img src="assets/icons/live/ctrl_hand.png" class="ctrl-btn-img" alt="Hand"></button>
-                <button class="meeting-ctrl-btn" data-live-nav="6"><img src="assets/icons/live/ctrl_chat.png" class="ctrl-btn-img" alt="Chat"></button>
-                <button class="meeting-ctrl-btn"><img src="assets/icons/live/ctrl_more.png" class="ctrl-btn-img" alt="More"></button>
+                <button class="meeting-ctrl-btn" id="liveToggleMic" type="button" title="Toggle Microphone"><img src="assets/icons/live/ctrl_mic_muted.png" class="ctrl-btn-img" alt="Mic"></button>
+                <button class="meeting-ctrl-btn is-active-ctrl" id="liveToggleCam" type="button" title="Toggle Camera"><img src="assets/icons/live/ctrl_cam.png" class="ctrl-btn-img" alt="Cam"></button>
+                <button class="meeting-ctrl-btn" type="button" title="Share Screen"><img src="assets/icons/live/ctrl_screenshare.png" class="ctrl-btn-img" alt="Share"></button>
+                <button class="meeting-ctrl-btn" id="liveToggleHand" type="button" title="Raise Hand"><img src="assets/icons/live/ctrl_hand.png" class="ctrl-btn-img" alt="Hand"></button>
+                <button class="meeting-ctrl-btn" data-live-nav="6" type="button" title="Class Chat"><img src="assets/icons/live/ctrl_chat.png" class="ctrl-btn-img" alt="Chat"></button>
+                <button class="meeting-ctrl-btn" type="button" title="More Options"><img src="assets/icons/live/ctrl_more.png" class="ctrl-btn-img" alt="More"></button>
               </div>
               <button class="btn-leave-meeting-red" data-live-nav="7">Leave</button>
             </div>
@@ -1726,11 +1764,22 @@
             <div class="resources-body-split">
               <div class="res-video-player-wrap">
                 <div class="video-mock-screen-box">
-                  <img src="assets/illustrations/live_chalkboard_screen8.png" alt="Chalkboard Addition" class="video-chalkboard-poster-img">
-                  <button class="video-center-play-giant">▶</button>
+                  <div class="live-board-card live-board-green video-board-poster">
+                    <span class="board-topic-tag">Recorded Lesson • Maths – Addition</span>
+                    <div class="board-eq-row">234 + 125 = 359</div>
+                    <button class="video-center-play-giant" type="button" aria-label="Play Recording">▶</button>
+                    <div class="board-sub-note">Taught by Ms. Nandhini • 45 mins</div>
+                  </div>
                 </div>
                 <div class="video-player-bar-container">
-                  <img src="assets/icons/live/player_controls_bar.png" alt="Player Controls" class="player-controls-img">
+                  <div class="custom-video-controls-bar" aria-label="Video player controls">
+                    <button class="vc-btn" type="button" aria-label="Play">▶</button>
+                    <span class="vc-time">00:00 / 34:20</span>
+                    <div class="vc-progress-track"><div class="vc-progress-fill"></div></div>
+                    <span class="vc-icon" aria-hidden="true">🔊</span>
+                    <span class="vc-cc">CC</span>
+                    <span class="vc-icon" aria-hidden="true">⛶</span>
+                  </div>
                 </div>
               </div>
               <div class="res-downloads-list-card">
@@ -3196,8 +3245,7 @@
         <div class="streak-details-body">
           <!-- 3D Flame graphic on wooden slice with "5 Days" -->
           <div class="streak-flame-badge-wrap">
-            <img src="assets/icons/stat_flame_3d.png" alt="5 Days Streak" class="streak-flame-3d-img">
-            <span class="streak-flame-label">5 Days Streak</span>
+            <img src="assets/icons/streak_flame_5days.png" alt="5 Days Streak" class="streak-badge-img">
           </div>
 
           <!-- Inset 7-Day Tracker Pill Box (Mon-Fri Checked, Sat-Sun Pending) -->
