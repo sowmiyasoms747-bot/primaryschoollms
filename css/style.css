@@ -17253,3 +17253,52 @@ img.qz-li-icon {
     width: 24px;
   }
 }
+
+/* Points: glossy progress bar (same look as the artwork, normal size) */
+.av-glossy-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.av-glossy-bar {
+  flex: 1;
+  height: 26px;
+  padding: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #e2e8f0, #cbd5e1);
+  border: 2px solid #ffffff;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.15), inset 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.av-glossy-fill {
+  position: relative;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #4ade80 0%, #16a34a 60%, #15803d 100%);
+  box-shadow: inset 0 -2px 3px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.av-glossy-fill::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 3px;
+  height: 30%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.av-glossy-pct {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #16a34a;
+}
+
+/* Badge details: shields shown large with the name ribbon below */
+.av-detail-hero:not(.has-wreath) .av-detail-img {
+  max-width: 230px;
+}
