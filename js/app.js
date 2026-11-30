@@ -241,7 +241,7 @@ function initNav() {
       else if (href === '#assignments') switchView('assignments');
       else if (href === '#live') switchView('live-classes');
       else if (href === '#progress') switchView('progress');
-      else if (href === '#achievements') switchView('achievements');
+      else if (href === '#achievements') { switchView('achievements'); setAchievementsScreen(1); }
       else if (href === '#ai-buddy') switchView('ai-buddy');
     });
   }
@@ -262,7 +262,7 @@ function initNav() {
       else if (href === '#assignments') switchView('assignments');
       else if (href === '#live') switchView('live-classes');
       else if (href === '#progress') switchView('progress');
-      else if (href === '#achievements') switchView('achievements');
+      else if (href === '#achievements') { switchView('achievements'); setAchievementsScreen(1); }
       else if (href === '#ai-buddy') switchView('ai-buddy');
     });
   });
@@ -1958,111 +1958,236 @@ function initProgressFlow() {
   });
 }
 
-// 4. ACHIEVEMENTS FLOW
+// 4. ACHIEVEMENTS FLOW (9 screens, data-driven)
+const AV_STUDENT = 'Aarav S.';
+const AV_BADGES = [
+  { id: 'quick-learner', name: 'Quick Learner', cat: 'learning', earned: true, icon: 'assets/achievements/badge_cat_learning.png', hero: 'assets/icons/achievements/badge_quick_learner_3d.png', desc: 'Awarded for completing your first chapter!', date: '19 Nov 2026', points: 50 },
+  { id: 'quiz-master', name: 'Quiz Master', cat: 'quiz', earned: true, icon: 'assets/achievements/badge_cat_quiz.png', hero: 'assets/icons/achievements/badge_quiz_master_3d.png', desc: 'Awarded for scoring 10/10 in a chapter quiz!', date: '16 Nov 2026', points: 40 },
+  { id: 'task-completer', name: 'Task Completer', cat: 'assignment', earned: true, icon: 'assets/achievements/badge_cat_assignment.png', desc: 'Awarded for submitting 5 assignments on time!', date: '14 Nov 2026', points: 30 },
+  { id: 'class-star', name: 'Class Star', cat: 'live', earned: true, icon: 'assets/achievements/badge_cat_live.png', desc: 'Awarded for joining 5 live classes!', date: '12 Nov 2026', points: 30 },
+  { id: 'streak-7', name: '7 Day Streak', cat: 'streak', earned: false, icon: 'assets/achievements/badge_locked_streak.png', desc: 'Learn every day for 7 days in a row.', progress: [5, 7, 'days'], points: 40 },
+  { id: 'subject-expert', name: 'Subject Expert', cat: 'learning', earned: false, icon: 'assets/achievements/badge_locked_expert.png', desc: 'Finish every chapter in one subject.', progress: [2, 5, 'chapters'], points: 100 },
+  { id: 'top-performer', name: 'Top Performer', cat: 'quiz', earned: false, icon: 'assets/achievements/badge_locked_performer.png', desc: 'Reach Rank #1 on the class leaderboard.', progress: [3, 1, 'rank'], points: 80 },
+  { id: 'learning-legend', name: 'Learning Legend', cat: 'special', earned: false, icon: 'assets/achievements/badge_locked_legend.png', hero: 'assets/icons/achievements/badge_crown_special_3d.png', desc: 'Reach Level 10 and earn every badge.', progress: [5, 10, 'level'], points: 200 }
+];
+const AV_CAT_NAMES = { all: 'My Badges', learning: 'Learning Badges', quiz: 'Quiz Badges', assignment: 'Assignment Badges', live: 'Live Class Badges', streak: 'Streak Badges', special: 'Special Badges' };
+const AV_CERTS = [
+  { title: 'Maths – Chapter Completion', detail: 'for completing Chapter 1: Numbers and Place Value', date: '19 Nov 2026' },
+  { title: 'Quiz Excellence', detail: 'for scoring 10 / 10 in the Numbers Chapter Quiz', date: '16 Nov 2026' },
+  { title: 'Assignment Star', detail: 'for submitting every assignment on time this month', date: '12 Nov 2026' }
+];
+const AV_LEADERBOARD = {
+  class: [
+    ['Arjun K.', 'assets/icons/achievements/avatar_arjun.png', 1450],
+    ['Hasmitha R.', 'assets/icons/achievements/avatar_hasmitha.png', 1320],
+    [AV_STUDENT, 'assets/characters/aarav_avatar.png', 1250, true],
+    ['Divya M.', 'assets/icons/achievements/avatar_divya.png', 1180],
+    ['Rohit P.', 'assets/icons/achievements/avatar_rohit.png', 1100]
+  ],
+  school: [
+    ['Meera S.', 'assets/icons/achievements/avatar_divya.png', 2140],
+    ['Arjun K.', 'assets/icons/achievements/avatar_arjun.png', 1450],
+    ['Kavin S.', 'assets/icons/achievements/avatar_kavin.png', 1390],
+    ['Hasmitha R.', 'assets/icons/achievements/avatar_hasmitha.png', 1320],
+    [AV_STUDENT, 'assets/characters/aarav_avatar.png', 1250, true]
+  ],
+  all: [
+    ['Ananya V.', 'assets/icons/achievements/avatar_hasmitha.png', 3020],
+    ['Rahul D.', 'assets/icons/achievements/avatar_rohit.png', 2875],
+    ['Meera S.', 'assets/icons/achievements/avatar_divya.png', 2140],
+    ['Vikram T.', 'assets/icons/achievements/avatar_kavin.png', 1980],
+    ['Arjun K.', 'assets/icons/achievements/avatar_arjun.png', 1450]
+  ]
+};
+const AV_MY_RANK = { class: 3, school: 5, all: 48 };
+
 let currentAchScreen = 1;
+const avState = { filter: 'all', cat: 'all', scope: 'class' };
+
 function setAchievementsScreen(screenNum) {
   currentAchScreen = screenNum;
-  document.querySelectorAll('[data-ach-step]').forEach(pill => {
-    const s = parseInt(pill.getAttribute('data-ach-step'), 10);
-    pill.classList.toggle('active-pill', s === screenNum);
-  });
   document.querySelectorAll('[data-ach-screen]').forEach(panel => {
-    const s = parseInt(panel.getAttribute('data-ach-screen'), 10);
-    panel.classList.toggle('active-screen', s === screenNum);
+    panel.classList.toggle('active-screen', parseInt(panel.getAttribute('data-ach-screen'), 10) === screenNum);
   });
+  if (screenNum === 3) avRenderBadges();
   if (screenNum === 9) {
     if (typeof playSound === 'function') playSound('celebration');
     if (typeof triggerConfetti === 'function') triggerConfetti(window.innerWidth / 2, window.innerHeight / 2 - 50);
   }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function avFmt(n) { return n.toLocaleString('en-IN'); }
+
+function avRenderBadges() {
+  const grid = document.getElementById('avBadgeGrid');
+  if (!grid) return;
+  const list = AV_BADGES.filter(b =>
+    (avState.cat === 'all' || b.cat === avState.cat) &&
+    (avState.filter === 'all' || (avState.filter === 'earned' ? b.earned : !b.earned)));
+  grid.innerHTML = list.map(b => `
+    <button class="av-badge ${b.earned ? 'is-earned' : 'is-locked'}" data-av-action="badge" data-badge="${b.id}">
+      <span class="av-badge-corner">${b.earned
+        ? '<img src="assets/achievements/ach_circle_check.png" alt="Earned">'
+        : '<img src="assets/achievements/ach_padlock_silver.png" alt="Locked">'}</span>
+      <img src="${b.icon}" alt="" class="av-badge-img">
+      <span class="av-badge-name">${b.name}</span>
+    </button>`).join('');
+  document.getElementById('avBadgeEmpty').hidden = list.length > 0;
+  document.getElementById('avBadgesCrumb').textContent = AV_CAT_NAMES[avState.cat];
+  document.querySelectorAll('#achScreen3 .av-filter').forEach(f =>
+    f.classList.toggle('is-active', f.getAttribute('data-filter') === avState.filter));
+}
+
+function avShowBadge(id) {
+  const b = AV_BADGES.find(x => x.id === id);
+  if (!b) return;
+  const hero = document.getElementById('avDetailHero');
+  hero.classList.toggle('is-locked', !b.earned);
+  hero.classList.toggle('has-wreath', !!b.hero);
+  document.getElementById('avDetailImg').src = b.hero || b.icon;
+  document.getElementById('avDetailRibbon').textContent = b.name;
+  document.getElementById('avDetailTitle').textContent = b.name;
+  const status = document.getElementById('avDetailStatus');
+  status.textContent = b.earned ? '✓ Earned' : '🔒 Locked';
+  status.className = 'av-status-pill ' + (b.earned ? 'pill-earned' : 'pill-locked');
+  document.getElementById('avDetailDesc').textContent = b.desc;
+  const box = document.getElementById('avDetailBox');
+  if (b.earned) {
+    box.innerHTML = `
+      <div class="av-detail-row"><img src="assets/icons/ach_clock.png" alt=""><span>Earned On :</span><strong>${b.date}</strong></div>
+      <div class="av-detail-row"><img src="assets/icons/stat_star_3d.png" alt=""><span>Points :</span><strong>+${b.points}</strong></div>`;
+  } else {
+    const [have, need, unit] = b.progress;
+    const pct = unit === 'rank' ? 50 : Math.round(have / need * 100);
+    const label = unit === 'rank' ? `You are Rank #${have} — reach #1!` : `${have} of ${need} ${unit}`;
+    box.innerHTML = `
+      <div class="av-detail-row"><img src="assets/icons/target_dart.png" alt=""><span>Progress :</span><strong>${label}</strong></div>
+      <div class="av-bar"><div class="av-bar-fill" style="width:${pct}%"></div></div>
+      <div class="av-detail-row"><img src="assets/icons/stat_star_3d.png" alt=""><span>Reward :</span><strong>+${b.points} points</strong></div>`;
+  }
+  setAchievementsScreen(4);
+  if (b.earned && typeof playSound === 'function') playSound('chime');
+}
+
+function avRenderCerts() {
+  const list = document.getElementById('avCertList');
+  if (!list) return;
+  list.innerHTML = AV_CERTS.map((c, i) => `
+    <div class="av-cert-row">
+      <img src="assets/icons/achievements/ach_mode_certificates.png" alt="" class="av-cert-icon">
+      <div class="av-cert-text"><strong>${c.title}</strong><span>Issued on : ${c.date}</span></div>
+      <button class="av-cert-btn view" data-av-action="cert-view" data-cert="${i}">👁 View</button>
+      <button class="av-cert-btn download" data-av-action="cert-download" data-cert="${i}" aria-label="Download ${c.title}">⬇</button>
+    </div>`).join('');
+}
+
+function avRenderLeaderboard() {
+  const rows = AV_LEADERBOARD[avState.scope];
+  const medals = ['medal_rank_1', 'medal_rank_2', 'medal_rank_3'];
+  document.getElementById('avLbRows').innerHTML = rows.map((r, i) => {
+    const rank = i < 3
+      ? `<img src="assets/icons/achievements/${medals[i]}.png" alt="${i + 1}" class="av-medal">`
+      : `<span class="av-rank-num">${i + 1}</span>`;
+    return `<div class="av-lb-row ${r[3] ? 'is-me' : ''}">
+      <span class="av-lb-rank">${rank}</span>
+      <span class="av-lb-student"><span class="av-avatar"><img src="${r[1]}" alt=""></span>${r[0]}${r[3] ? ' <em>(You)</em>' : ''}</span>
+      <span class="av-lb-points">${avFmt(r[2])}</span>
+    </div>`;
+  }).join('');
+  document.getElementById('avMyRank').innerHTML = `
+    <span class="av-avatar"><img src="assets/characters/aarav_avatar.png" alt=""></span>
+    <strong>My Rank : ${AV_MY_RANK[avState.scope]}</strong>
+    <span class="av-my-points">1,250 Points</span>`;
+  document.querySelectorAll('#achScreen7 .av-tab').forEach(t =>
+    t.classList.toggle('is-active', t.getAttribute('data-scope') === avState.scope));
+}
+
+function avCertCanvas(cert) {
+  const c = document.createElement('canvas');
+  c.width = 1400; c.height = 990;
+  const g = c.getContext('2d');
+  g.fillStyle = '#fffaf0'; g.fillRect(0, 0, c.width, c.height);
+  g.lineWidth = 28; g.strokeStyle = '#7c3aed'; g.strokeRect(30, 30, c.width - 60, c.height - 60);
+  g.lineWidth = 6; g.strokeStyle = '#f5b301'; g.strokeRect(70, 70, c.width - 140, c.height - 140);
+  g.textAlign = 'center';
+  g.fillStyle = '#2b1055'; g.font = 'bold 84px Fredoka, Nunito, Arial, sans-serif';
+  g.fillText('Certificate of Achievement', c.width / 2, 230);
+  g.fillStyle = '#7c3aed'; g.font = 'bold 54px Fredoka, Nunito, Arial, sans-serif';
+  g.fillText(cert.title, c.width / 2, 330);
+  g.fillStyle = '#475569'; g.font = '36px Nunito, Arial, sans-serif';
+  g.fillText('This certificate is proudly presented to', c.width / 2, 440);
+  g.fillStyle = '#1e144a'; g.font = 'bold 92px Fredoka, Nunito, Arial, sans-serif';
+  g.fillText(AV_STUDENT, c.width / 2, 560);
+  g.fillStyle = '#475569'; g.font = '36px Nunito, Arial, sans-serif';
+  g.fillText(cert.detail, c.width / 2, 640);
+  g.fillText('Issued on ' + cert.date + '  •  Learning Universe LMS', c.width / 2, 820);
+  g.font = '90px serif'; g.fillText('🏅', c.width / 2, 760);
+  return c;
+}
+
+function avViewCert(i) {
+  const cert = AV_CERTS[i];
+  const modal = document.getElementById('lms-modal');
+  const title = document.getElementById('modal-header-title');
+  const body = document.getElementById('modal-body-desc');
+  if (!modal || !title || !body) return;
+  title.textContent = '🏆 ' + cert.title;
+  body.innerHTML = `<img src="${avCertCanvas(cert).toDataURL('image/png')}" alt="${cert.title} certificate" style="width:100%;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.15);margin-top:6px;">`;
+  modal.classList.add('active');
+  if (typeof playSound === 'function') playSound('celebration');
+}
+
+function avDownloadCert(i) {
+  const cert = AV_CERTS[i];
+  const link = document.createElement('a');
+  link.download = 'Certificate - ' + cert.title.replace(/\s*–\s*/g, ' - ').replace(/[^\w\s-]/g, '') + '.png';
+  link.href = avCertCanvas(cert).toDataURL('image/png');
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  if (typeof playSound === 'function') playSound('chime');
 }
 
 function initAchievementsFlow() {
-  document.querySelectorAll('[data-ach-step]').forEach(pill => {
-    pill.addEventListener('click', () => {
-      const step = parseInt(pill.getAttribute('data-ach-step'), 10);
-      if (typeof playSound === 'function') playSound('pop');
-      setAchievementsScreen(step);
-    });
-  });
-  const btnReset = document.getElementById('btnResetAchFlow');
-  if (btnReset) {
-    btnReset.addEventListener('click', () => {
-      if (typeof playSound === 'function') playSound('pop');
-      setAchievementsScreen(1);
-    });
-  }
+  avRenderBadges();
+  avRenderCerts();
+  avRenderLeaderboard();
+  const earned = AV_BADGES.filter(b => b.earned).length;
+  const dash = document.getElementById('avDashBadges');
+  if (dash) dash.textContent = `${earned} of ${AV_BADGES.length} badges earned`;
+  const sum = document.getElementById('avSumBadges');
+  if (sum) sum.textContent = earned;
+
   document.addEventListener('click', (e) => {
-    const trigger = e.target.closest('[data-ach-nav]');
-    if (trigger) {
+    const nav = e.target.closest('[data-ach-nav]');
+    if (nav) {
       e.preventDefault();
-      const targetScreen = parseInt(trigger.getAttribute('data-ach-nav'), 10);
       if (typeof playSound === 'function') playSound('pop');
-      setAchievementsScreen(targetScreen);
+      setAchievementsScreen(parseInt(nav.getAttribute('data-ach-nav'), 10));
+      return;
     }
-  });
-
-  // Badge Filter Pills (All / Earned / Locked)
-  document.querySelectorAll('[data-ach-filter]').forEach(pill => {
-    pill.addEventListener('click', (e) => {
-      e.preventDefault();
-      document.querySelectorAll('[data-ach-filter]').forEach(p => p.classList.remove('active'));
-      pill.classList.add('active');
-      const filter = pill.getAttribute('data-ach-filter');
-      document.querySelectorAll('#achScreen3 .badge-item-card').forEach(card => {
-        if (filter === 'all') {
-          card.style.display = 'flex';
-        } else if (filter === 'earned') {
-          card.style.display = card.classList.contains('earned-badge') ? 'flex' : 'none';
-        } else if (filter === 'locked') {
-          card.style.display = card.classList.contains('locked-badge') ? 'flex' : 'none';
-        }
-      });
-      if (typeof playSound === 'function') playSound('pop');
-    });
-  });
-
-  // Leaderboard Scope Tabs
-  document.querySelectorAll('.lb-scope-tabs .lb-tab').forEach(tab => {
-    tab.addEventListener('click', (e) => {
-      e.preventDefault();
-      document.querySelectorAll('.lb-scope-tabs .lb-tab').forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      if (typeof playSound === 'function') playSound('pop');
-    });
-  });
-
-  // Certificate View Modal & Download
-  document.querySelectorAll('.btn-cert-view').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const title = btn.getAttribute('data-cert-title') || 'Certificate of Completion';
-      const date = btn.getAttribute('data-cert-date') || '19 Nov 2026';
-      const modalBackdrop = document.getElementById('modalBackdrop');
-      const modalBody = document.getElementById('modalBody');
-      if (modalBackdrop && modalBody) {
-        modalBody.innerHTML = `
-          <div style="text-align:center; padding: 10px;">
-            <img src="assets/illustrations/certificate_large.png" alt="Certificate" style="width: 100%; max-width: 320px; height: auto; margin-bottom: 16px;">
-            <h3 style="font-family: var(--font-display); font-size: 1.3rem; color: #1e1b4b; margin-bottom: 6px;">${title}</h3>
-            <p style="font-size: 0.9rem; color: #64748b; margin-bottom: 12px;">Awarded to <strong>Kavin S.</strong> • Issued on ${date}</p>
-            <button class="btn-primary" id="btnCloseCertModal" style="padding: 8px 24px; border-radius: 999px;">Close</button>
-          </div>
-        `;
-        modalBackdrop.classList.add('active');
-        document.getElementById('btnCloseCertModal')?.addEventListener('click', () => {
-          modalBackdrop.classList.remove('active');
-        });
-        if (typeof playSound === 'function') playSound('celebration');
-      }
-    });
-  });
-
-  document.querySelectorAll('.btn-cert-download').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      if (typeof playSound === 'function') playSound('celebration');
-      alert('Certificate downloaded successfully!');
-    });
+    const btn = e.target.closest('#view-achievements [data-av-action]');
+    if (!btn) return;
+    const action = btn.getAttribute('data-av-action');
+    if (typeof playSound === 'function' && action !== 'badge') playSound('pop');
+    if (action === 'category') {
+      avState.cat = btn.getAttribute('data-cat');
+      avState.filter = 'all';
+      setAchievementsScreen(3);
+    } else if (action === 'filter') {
+      avState.filter = btn.getAttribute('data-filter');
+      avRenderBadges();
+    } else if (action === 'badge') {
+      avShowBadge(btn.getAttribute('data-badge'));
+    } else if (action === 'lb-tab') {
+      avState.scope = btn.getAttribute('data-scope');
+      avRenderLeaderboard();
+    } else if (action === 'cert-view') {
+      avViewCert(parseInt(btn.getAttribute('data-cert'), 10));
+    } else if (action === 'cert-download') {
+      avDownloadCert(parseInt(btn.getAttribute('data-cert'), 10));
+    }
   });
 }
 
