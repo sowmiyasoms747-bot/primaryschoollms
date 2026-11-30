@@ -1961,14 +1961,14 @@ function initProgressFlow() {
 // 4. ACHIEVEMENTS FLOW (9 screens, data-driven)
 const AV_STUDENT = 'Aarav S.';
 const AV_BADGES = [
-  { id: 'quick-learner', name: 'Quick Learner', cat: 'learning', earned: true, icon: 'assets/achievements/badge_cat_learning.png', hero: 'assets/icons/achievements/badge_quick_learner_3d.png', desc: 'Awarded for completing your first chapter!', date: '19 Nov 2026', points: 50 },
-  { id: 'quiz-master', name: 'Quiz Master', cat: 'quiz', earned: true, icon: 'assets/achievements/badge_cat_quiz.png', hero: 'assets/icons/achievements/badge_quiz_master_3d.png', desc: 'Awarded for scoring 10/10 in a chapter quiz!', date: '16 Nov 2026', points: 40 },
-  { id: 'task-completer', name: 'Task Completer', cat: 'assignment', earned: true, icon: 'assets/achievements/badge_cat_assignment.png', desc: 'Awarded for submitting 5 assignments on time!', date: '14 Nov 2026', points: 30 },
-  { id: 'class-star', name: 'Class Star', cat: 'live', earned: true, icon: 'assets/achievements/badge_cat_live.png', desc: 'Awarded for joining 5 live classes!', date: '12 Nov 2026', points: 30 },
-  { id: 'streak-7', name: '7 Day Streak', cat: 'streak', earned: false, icon: 'assets/achievements/badge_locked_streak.png', desc: 'Learn every day for 7 days in a row.', progress: [5, 7, 'days'], points: 40 },
-  { id: 'subject-expert', name: 'Subject Expert', cat: 'learning', earned: false, icon: 'assets/achievements/badge_locked_expert.png', desc: 'Finish every chapter in one subject.', progress: [2, 5, 'chapters'], points: 100 },
-  { id: 'top-performer', name: 'Top Performer', cat: 'quiz', earned: false, icon: 'assets/achievements/badge_locked_performer.png', desc: 'Reach Rank #1 on the class leaderboard.', progress: [3, 1, 'rank'], points: 80 },
-  { id: 'learning-legend', name: 'Learning Legend', cat: 'special', earned: false, icon: 'assets/achievements/badge_locked_legend.png', hero: 'assets/icons/achievements/badge_crown_special_3d.png', desc: 'Reach Level 10 and earn every badge.', progress: [5, 10, 'level'], points: 200 }
+  { id: 'quick-learner', name: 'Quick Learner', cat: 'learning', earned: true, icon: 'assets/achievements/icons/badge_quick_learner.png', hero: 'assets/achievements/icons/hero_quick_learner.png', heroText: true, desc: 'Awarded for completing your first chapter!', date: '19 Nov 2026', points: 50 },
+  { id: 'quiz-master', name: 'Quiz Master', cat: 'quiz', earned: true, icon: 'assets/achievements/icons/badge_quiz_master.png', hero: 'assets/icons/achievements/badge_quiz_master_3d.png', desc: 'Awarded for scoring 10/10 in a chapter quiz!', date: '16 Nov 2026', points: 40 },
+  { id: 'task-completer', name: 'Task Completer', cat: 'assignment', earned: true, icon: 'assets/achievements/icons/badge_task_completer.png', desc: 'Awarded for submitting 5 assignments on time!', date: '14 Nov 2026', points: 30 },
+  { id: 'class-star', name: 'Class Star', cat: 'live', earned: true, icon: 'assets/achievements/icons/badge_class_star.png', desc: 'Awarded for joining 5 live classes!', date: '12 Nov 2026', points: 30 },
+  { id: 'streak-7', name: '7 Day Streak', cat: 'streak', earned: false, icon: 'assets/achievements/icons/badge_streak_locked.png', desc: 'Learn every day for 7 days in a row.', progress: [5, 7, 'days'], points: 40 },
+  { id: 'subject-expert', name: 'Subject Expert', cat: 'learning', earned: false, icon: 'assets/achievements/icons/badge_expert_locked.png', desc: 'Finish every chapter in one subject.', progress: [2, 5, 'chapters'], points: 100 },
+  { id: 'top-performer', name: 'Top Performer', cat: 'quiz', earned: false, icon: 'assets/achievements/icons/badge_performer_locked.png', desc: 'Reach Rank #1 on the class leaderboard.', progress: [3, 1, 'rank'], points: 80 },
+  { id: 'learning-legend', name: 'Learning Legend', cat: 'special', earned: false, icon: 'assets/achievements/icons/badge_legend_locked.png', hero: 'assets/icons/achievements/badge_crown_special_3d.png', desc: 'Reach Level 10 and earn every badge.', progress: [5, 10, 'level'], points: 200 }
 ];
 const AV_CAT_NAMES = { all: 'My Badges', learning: 'Learning Badges', quiz: 'Quiz Badges', assignment: 'Assignment Badges', live: 'Live Class Badges', streak: 'Streak Badges', special: 'Special Badges' };
 const AV_CERTS = [
@@ -2045,26 +2045,32 @@ function avShowBadge(id) {
   const hero = document.getElementById('avDetailHero');
   hero.classList.toggle('is-locked', !b.earned);
   hero.classList.toggle('has-wreath', !!b.hero);
+  hero.classList.toggle('hero-has-text', !!b.heroText);
   document.getElementById('avDetailImg').src = b.hero || b.icon;
   document.getElementById('avDetailRibbon').textContent = b.name;
   document.getElementById('avDetailTitle').textContent = b.name;
   const status = document.getElementById('avDetailStatus');
-  status.textContent = b.earned ? '✓ Earned' : '🔒 Locked';
-  status.className = 'av-status-pill ' + (b.earned ? 'pill-earned' : 'pill-locked');
+  if (b.earned) {
+    status.innerHTML = '<img src="assets/achievements/icons/pill_earned.png" alt="Earned" class="av-earned-img">';
+    status.className = 'av-status-pill pill-img';
+  } else {
+    status.textContent = '🔒 Locked';
+    status.className = 'av-status-pill pill-locked';
+  }
   document.getElementById('avDetailDesc').textContent = b.desc;
   const box = document.getElementById('avDetailBox');
   if (b.earned) {
     box.innerHTML = `
-      <div class="av-detail-row"><img src="assets/icons/ach_clock.png" alt=""><span>Earned On :</span><strong>${b.date}</strong></div>
-      <div class="av-detail-row"><img src="assets/icons/stat_star_3d.png" alt=""><span>Points :</span><strong>+${b.points}</strong></div>`;
+      <div class="av-detail-row"><img src="assets/achievements/icons/icon_calendar.png" alt=""><span>Earned On :</span><strong>${b.date}</strong></div>
+      <div class="av-detail-row"><img src="assets/achievements/icons/icon_star.png" alt=""><span>Points :</span><strong>+${b.points}</strong></div>`;
   } else {
     const [have, need, unit] = b.progress;
     const pct = unit === 'rank' ? 50 : Math.round(have / need * 100);
     const label = unit === 'rank' ? `You are Rank #${have} — reach #1!` : `${have} of ${need} ${unit}`;
     box.innerHTML = `
-      <div class="av-detail-row"><img src="assets/icons/target_dart.png" alt=""><span>Progress :</span><strong>${label}</strong></div>
+      <div class="av-detail-row"><img src="assets/achievements/icons/cat_quiz.png" alt=""><span>Progress :</span><strong>${label}</strong></div>
       <div class="av-bar"><div class="av-bar-fill" style="width:${pct}%"></div></div>
-      <div class="av-detail-row"><img src="assets/icons/stat_star_3d.png" alt=""><span>Reward :</span><strong>+${b.points} points</strong></div>`;
+      <div class="av-detail-row"><img src="assets/achievements/icons/icon_star.png" alt=""><span>Reward :</span><strong>+${b.points} points</strong></div>`;
   }
   setAchievementsScreen(4);
   if (b.earned && typeof playSound === 'function') playSound('chime');
@@ -2075,10 +2081,10 @@ function avRenderCerts() {
   if (!list) return;
   list.innerHTML = AV_CERTS.map((c, i) => `
     <div class="av-cert-row">
-      <img src="assets/icons/achievements/ach_mode_certificates.png" alt="" class="av-cert-icon">
+      <img src="assets/achievements/icons/cert_list_icon.png" alt="" class="av-cert-icon">
       <div class="av-cert-text"><strong>${c.title}</strong><span>Issued on : ${c.date}</span></div>
-      <button class="av-cert-btn view" data-av-action="cert-view" data-cert="${i}">👁 View</button>
-      <button class="av-cert-btn download" data-av-action="cert-download" data-cert="${i}" aria-label="Download ${c.title}">⬇</button>
+      <button class="av-cert-btn view" data-av-action="cert-view" data-cert="${i}"><img src="assets/achievements/icons/icon_view.png" alt="" class="av-btn-ico">View</button>
+      <button class="av-cert-btn download" data-av-action="cert-download" data-cert="${i}" aria-label="Download ${c.title}"><img src="assets/achievements/icons/icon_download.png" alt="" class="av-btn-ico-lg"></button>
     </div>`).join('');
 }
 
